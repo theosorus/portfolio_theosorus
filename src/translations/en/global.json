@@ -16,11 +16,12 @@
             "university": "university",
             "internship": "internship",
             "apprenticeship": "apprenticeship",
-            "ai": "ai"
+            "ai": "ai",
+            "freelance": "freelance",
+            "student_club": "student club"
         }
     },
     "landpage": {
-        "status": "Toulouse / Bordeaux, France",
         "name_full": "Théo Castillo",
         "role_line": "Computer Science Engineer @ ENSEEIHT  |  AI/ML Engineer @ CNES",
         "role_part1": "Computer Science Engineer @ ENSEEIHT",
@@ -34,14 +35,14 @@
         "bio_end": ".",
         "cta_projects": "projects",
         "cta_cv": "cv",
-        "cta_contact": "contact"
+        "cta_contact": "contact",
+        "photo_alt": "Théo Castillo in front of an Ariane 5 rocket"
     },
     "aboutme": {
         "section_title": "About",
         "name": "Théo Castillo",
         "description_before_age": "I'm",
         "years_old": "years old",
-        "countdown_prefix": "for",
         "countdown_days": "d",
         "description_after_age": "engineering apprentice at ENSEEIHT & AI/ML engineer at CNES.",
         "interest_title": "interests",
@@ -52,24 +53,46 @@
             "ds": "Data Science",
             "dp": "Deep Learning",
             "model_engineering": "Model Engineering",
-            "computer_vision": "Computer Vision",
-            "natural_language_processing": "Natural Language Processing"
+            "harness_engineering": "Harness Engineering",
+            "agentic_programming": "Agentic Programming",
+            "ml_systems": "ML Systems & efficient inference"
         },
         "hobbies": {
             "f1": "Formula 1",
-            "ccg": "Collectible card games",
             "chess": "Chess",
             "travel": "Traveling",
-            "running": "Running"
+            "running": "Running",
+            "mtg": "Magic: The Gathering",
+            "skate": "Skateboarding",
+            "theater": "Theater",
+            "space_news": "Space news"
         },
         "all_links": "links",
         "working_on_title": "currently working on",
-        "working_on_description": "Deep learning applied to brain signal classification at CNES. Computer science & applied mathematics at ENSEEIHT.",
         "future_title": "for the future",
         "future_description": "Obtain my engineering degree from ENSEEIHT and continue working on applied AI, bridging research and production systems.",
         "download_cv": "download",
         "view_cv": "view",
-        "copied": "copied"
+        "copied": "copied",
+        "interests_detail": {
+            "dp": "PyTorch, neural networks",
+            "model_engineering": "Architectures, training",
+            "harness_engineering": "Verified agent harnesses",
+            "agentic_programming": "AI agents, MCP",
+            "ml_systems": "GPUs, fine-tuning, quantization, distillation"
+        },
+        "copy": "copy",
+        "countdown_in": "in",
+        "now": {
+            "cnes": "Deep learning applied to brain signal classification",
+            "tolosat": "Flight software for a student CubeSat",
+            "n7": "Computer science & applied mathematics"
+        },
+        "stats": {
+            "projects": "projects",
+            "experiences": "experiences",
+            "hackathons": "hackathons"
+        }
     },
     "footer": {
         "back_to_top": "top",
@@ -221,17 +244,19 @@
         },
         "categories": {
             "All": "All",
-            "Personal": "Personnal",
+            "Personal": "Personal",
             "School": "School",
             "AI": "AI",
             "Simulations": "Simulations",
             "Web": "Web",
-            "Software": "Sofware"
+            "Software": "Software"
         },
         "types": {
             "Personal Project": "Personal Project",
             "School Project": "School Project",
-            "Professional Project": "Professional Project"
+            "Professional Project": "Professional Project",
+            "Hackathon": "Hackathon",
+            "Internship Project": "Internship Project"
         },
         "view_all_button": "View all of my projects",
         "nanodeploy": {
@@ -241,6 +266,12 @@
         "td-factory-harness": {
             "title": "TouchDesigner Factory Harness",
             "description": "A two-agent harness that turns a text prompt into a working TouchDesigner project, verified automatically over MCP against real quality gates."
+        },
+        "repository": "github",
+        "demo": "demo",
+        "batia": {
+            "title": "BâtIA: IA for Impact Hackathon",
+            "description": "Action Logement challenge at the IA for Impact Hackathon (La Mêlée, Toulouse), in a team of six. An explainable model (EBM) flags which equipment in a 1,100-home housing stock will fail within 9 months, catching 39 failures where age alone finds 17, inside a Vue + MapLibre app for managers and leadership."
         }
     },
     "legal_notice": {

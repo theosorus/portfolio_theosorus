@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+const LANGUAGES = [
+  { code: 'fr', label: 'Français' },
+  { code: 'en', label: 'English' },
+] as const;
+
 const NavBar = () => {
   const [t, i18n] = useTranslation('global');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,29 +41,35 @@ const NavBar = () => {
           ))}
         </div>
 
+        {/* Segmented FR | EN switch: the highlighted thumb slides under the
+            active language. Behaviour is unchanged, it only calls i18next. */}
         <div
-          className="flex items-center gap-1 text-xs"
+          role="radiogroup"
+          aria-label="Language"
+          className="relative grid grid-cols-2 rounded-full border border-white/[0.10] bg-white/[0.04] p-0.5 text-[11px] font-medium"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
-          <button
-            onClick={() => i18n.changeLanguage('fr')}
-            className={`px-1.5 py-0.5 transition-colors ${
-              currentLang === 'fr' ? 'text-accent' : 'text-fg-dim hover:text-fg-muted'
+          <span
+            aria-hidden
+            className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              currentLang === 'en' ? 'translate-x-full' : ''
             }`}
-            aria-label="Français"
-          >
-            fr
-          </button>
-          <span className="text-fg-dim">/</span>
-          <button
-            onClick={() => i18n.changeLanguage('en')}
-            className={`px-1.5 py-0.5 transition-colors ${
-              currentLang === 'en' ? 'text-accent' : 'text-fg-dim hover:text-fg-muted'
-            }`}
-            aria-label="English"
-          >
-            en
-          </button>
+          />
+          {LANGUAGES.map(({ code, label }) => (
+            <button
+              key={code}
+              type="button"
+              role="radio"
+              aria-checked={currentLang === code}
+              aria-label={label}
+              onClick={() => i18n.changeLanguage(code)}
+              className={`relative z-10 h-7 rounded-full px-3 uppercase transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70 ${
+                currentLang === code ? 'text-fg' : 'text-fg-dim hover:text-fg-muted'
+              }`}
+            >
+              {code}
+            </button>
+          ))}
         </div>
 
         <button

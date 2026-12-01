@@ -15,12 +15,13 @@
             "company": "entreprise",
             "university": "université",
             "internship": "stage",
-            "apprenticeship": "apprentissage",
-            "ai": "ia"
+            "apprenticeship": "alternance",
+            "ai": "ia",
+            "freelance": "freelance",
+            "student_club": "club étudiant"
         }
     },
     "landpage": {
-        "status": "Toulouse / Bordeaux, France",
         "name_full": "Théo Castillo",
         "role_line": "Ingénieur Informatique @ ENSEEIHT  |  Ingénieur IA/ML @ CNES",
         "role_part1": "Ingénieur Informatique @ ENSEEIHT",
@@ -34,14 +35,14 @@
         "bio_end": ".",
         "cta_projects": "projets",
         "cta_cv": "cv",
-        "cta_contact": "contact"
+        "cta_contact": "contact",
+        "photo_alt": "Théo Castillo devant une fusée Ariane 5"
     },
     "aboutme": {
         "section_title": "Profil",
         "name": "Théo Castillo",
         "description_before_age": "J'ai",
         "years_old": "ans",
-        "countdown_prefix": "encore",
         "countdown_days": "j",
         "description_after_age": "apprenti ingénieur à l'ENSEEIHT & ingénieur IA/ML au CNES.",
         "interest_title": "centres d'intérêt",
@@ -52,24 +53,46 @@
             "ds": "Data Science",
             "dp": "Deep Learning",
             "model_engineering": "Ingénierie des Modèles",
-            "computer_vision": "Vision par Ordinateur",
-            "natural_language_processing": "Traitement du Langage Naturel"
+            "harness_engineering": "Harness Engineering",
+            "agentic_programming": "Programmation agentique",
+            "ml_systems": "ML Systems & inférence efficace"
         },
         "hobbies": {
             "f1": "Formule 1",
-            "ccg": "Jeux de cartes à collectionner",
             "chess": "Échecs",
             "travel": "Voyages",
-            "running": "Running"
+            "running": "Running",
+            "mtg": "Magic: The Gathering",
+            "skate": "Skate",
+            "theater": "Théâtre",
+            "space_news": "Veille spatiale"
         },
         "all_links": "liens",
         "working_on_title": "en ce moment",
-        "working_on_description": "Deep learning appliqué à la classification de signaux cérébraux au CNES. Informatique & mathématiques appliquées à l'ENSEEIHT.",
         "future_title": "pour l'avenir",
         "future_description": "Obtenir mon diplôme d'ingénieur à l'ENSEEIHT et continuer à travailler sur l'IA appliquée, entre recherche et mise en production.",
         "download_cv": "télécharger",
         "view_cv": "voir",
-        "copied": "copié"
+        "copied": "copié",
+        "interests_detail": {
+            "dp": "PyTorch, réseaux de neurones",
+            "model_engineering": "Architectures, entraînement",
+            "harness_engineering": "Harnais d'agents vérifiés",
+            "agentic_programming": "Agents IA, MCP",
+            "ml_systems": "GPU, fine-tuning, quantification, distillation"
+        },
+        "copy": "copier",
+        "countdown_in": "dans",
+        "now": {
+            "cnes": "Deep learning appliqué à la classification de signaux cérébraux",
+            "tolosat": "Logiciel de vol d'un CubeSat étudiant",
+            "n7": "Informatique & mathématiques appliquées"
+        },
+        "stats": {
+            "projects": "projets",
+            "experiences": "expériences",
+            "hackathons": "hackathons"
+        }
     },
     "footer": {
         "back_to_top": "haut",
@@ -231,7 +254,9 @@
         "types": {
             "Personal Project": "Projet Personnel",
             "School Project": "Projet Scolaire",
-            "Professional Project": "Projet Professionnel"
+            "Professional Project": "Projet Professionnel",
+            "Hackathon": "Hackathon",
+            "Internship Project": "Projet de stage"
         },
         "view_all_button": "Voir tous mes projets",
         "nanodeploy": {
@@ -241,6 +266,12 @@
         "td-factory-harness": {
             "title": "TouchDesigner Factory Harness",
             "description": "Un harnais à deux agents qui transforme une phrase en projet TouchDesigner fonctionnel, vérifié automatiquement via MCP par des critères de qualité réels."
+        },
+        "repository": "github",
+        "demo": "démo",
+        "batia": {
+            "title": "BâtIA : Hackathon IA for Impact",
+            "description": "Défi Action Logement au Hackathon IA for Impact (La Mêlée, Toulouse), en équipe de six. Un modèle explicable (EBM) désigne les équipements d'un parc de 1 100 logements qui vont tomber en panne dans les 9 mois : 39 pannes captées contre 17 en se fiant à l'âge, dans une appli Vue + MapLibre pour gestionnaires et direction."
         }
     },
     "legal_notice": {

@@ -1,17 +1,19 @@
 {
   "interests": [
+    { "key": "ml_systems" },
+    { "key": "harness_engineering" },
+    { "key": "agentic_programming" },
     { "key": "dp" },
-    {"key" : "natural_language_processing"},
-    
-    {"key" : "model_engineering"},
-    {"key" : "computer_vision"}
-    
+    { "key": "model_engineering" }
   ],
   "hobbies": [
     { "key": "f1", "emoji": "" },
-    { "key": "ccg", "emoji": "" },
+    { "key": "mtg", "emoji": "" },
     { "key": "chess", "emoji": "" },
     { "key": "travel", "emoji": "" },
-    {"key" : "running", "emoji": ""}
+    { "key": "running", "emoji": "" },
+    { "key": "skate", "emoji": "" },
+    { "key": "theater", "emoji": "" },
+    { "key": "space_news", "emoji": "" }
   ]
 }

@@ -1,6 +1,64 @@
 {
     "projects": [
         {
+            "id": "batia",
+            "date": 2026,
+            "type": "Hackathon",
+            "title": "BâtIA: IA for Impact Hackathon",
+            "description": "Action Logement challenge at the IA for Impact Hackathon (La Mêlée, Toulouse), in a team of six. An explainable model (EBM) flags which equipment in a 1,100-home housing stock will fail within 9 months, catching 39 failures where age alone finds 17, inside a Vue + MapLibre app for managers and leadership.",
+            "tags": [
+                {
+                    "name": "Python",
+                    "url": "https://www.python.org/",
+                    "image": "/skills/python.png"
+                },
+                {
+                    "name": "FastAPI",
+                    "url": "https://fastapi.tiangolo.com/",
+                    "image": "/skills/fastapi.png"
+                },
+                {
+                    "name": "TypeScript",
+                    "url": "https://www.typescriptlang.org/",
+                    "image": "/skills/ts.png"
+                },
+                {
+                    "name": "pandas",
+                    "url": "https://pandas.pydata.org/",
+                    "image": ""
+                },
+                {
+                    "name": "SQLite",
+                    "url": "https://www.sqlite.org/",
+                    "image": ""
+                },
+                {
+                    "name": "Vue 3",
+                    "url": "https://vuejs.org/",
+                    "image": ""
+                },
+                {
+                    "name": "MapLibre",
+                    "url": "https://maplibre.org/",
+                    "image": ""
+                },
+                {
+                    "name": "InterpretML (EBM)",
+                    "url": "https://interpret.ml/",
+                    "image": ""
+                }
+            ],
+            "links": [
+                "https://bat-ia.tcastillo.me"
+            ],
+            "image": "/projects/batia.webp",
+            "categories": [
+                "Personal",
+                "AI",
+                "Web"
+            ]
+        },
+        {
             "id": "td-factory-harness",
             "date": 2026,
             "type": "Personal Project",
@@ -222,7 +280,7 @@
         {
             "id": "hask_gpt",
             "date": 2025,
-            "type": "Personal Project",
+            "type": "Internship Project",
             "title": "HaskGPT",
             "description": "Building a French language model based on transformers, trained on a French dataset using PyTorch in Python.",
             "tags": [
@@ -249,7 +307,6 @@
             ],
             "image": "/projects/HaskGPT.webp",
             "categories": [
-                "Personal",
                 "AI"
             ]
         },
