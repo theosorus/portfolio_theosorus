@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { useCV } from '../hooks/useCV';
 
-// Cropped to 2:3 from the original iPhone shot and exported at two widths in
-// AVIF and WebP; the frame below never renders wider than 380px, so 960w
-// covers it at 2x DPR. Regenerate both formats together if the crop changes.
+// Straightened (rocket axis vertical and centred) and cropped to 2:3 from
+// the original iPhone shot, then exported at two widths in AVIF and WebP; the
+// frame below never renders wider than 380px, so 960w covers it at 2x DPR.
+// Regenerate both formats together if the crop changes.
 const HERO_SIZES = '(min-width: 1024px) 380px, (min-width: 640px) 340px, 300px';
 const heroSrcSet = (ext: 'avif' | 'webp') =>
   `/hero/theo-ariane5-480.${ext} 480w, /hero/theo-ariane5-960.${ext} 960w`;
