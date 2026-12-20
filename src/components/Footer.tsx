@@ -1,4 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { Rule } from './ui/Design';
+
+/** Registration marks along the footer's top line, every eighth of the width. */
+const GRID = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -29,71 +33,51 @@ const Footer = () => {
     ]),
   ];
 
+  const link = 'px-0.5 -mx-0.5 text-fg-muted transition-colors hover:bg-accent hover:text-bg';
+
   return (
-    <footer className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-10 sm:pb-12 mt-8 sm:mt-12 border-t border-white/[0.08]">
-      <div
-        className="flex flex-col gap-6 text-xs"
-        style={{ fontFamily: 'var(--font-mono)' }}
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="text-fg-muted flex items-center gap-2">
-            <span>Théo Castillo · {currentYear}</span>
+    <footer className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-10 sm:pb-12 mt-8 sm:mt-12">
+      <Rule at={GRID} />
+      <div className="mono flex flex-col gap-6 pt-8 text-xs uppercase">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 text-fg-muted">
+            <span className="logo-mark flex-none" aria-hidden />
+            <span>© {currentYear} Théo Castillo</span>
             <span className="text-fg-dim">·</span>
-            <a
-              href={legalNoticeHref}
-              className="text-fg-dim hover:text-accent transition-colors"
-            >
+            <a href={legalNoticeHref} className={link}>
               {t('footer.legal_notice_link')}
             </a>
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <a
-              href="mailto:theocastillo@yahoo.com"
-              className="text-fg-dim hover:text-accent transition-colors"
-            >
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <a href="mailto:theocastillo@yahoo.com" className={link}>
               email
             </a>
-            <a
-              href="https://github.com/theosorus"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg-dim hover:text-accent transition-colors"
-            >
+            <a href="https://github.com/theosorus" target="_blank" rel="noopener noreferrer" className={link}>
               github
             </a>
-            <a
-              href="https://www.linkedin.com/in/theo-castillo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg-dim hover:text-accent transition-colors"
-            >
+            <a href="https://www.linkedin.com/in/theo-castillo/" target="_blank" rel="noopener noreferrer" className={link}>
               linkedin
             </a>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="text-fg-dim hover:text-accent transition-colors"
-            >
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className={`${link} uppercase`}>
               ↑ {t('footer.back_to_top')}
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 text-fg-dim">
-          <span>{t('footer.see_also')}:</span>
-          <div className="flex flex-wrap gap-x-3 gap-y-1">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+          <span className="flex-none text-fg-muted">
+            <span className="mr-[1ch] text-accent">/</span>
+            {t('footer.see_also')}
+          </span>
+          <ul className="tags">
             {portfolios.map(({ key, url }) => (
-              <a
-                key={key}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg-dim hover:text-accent transition-colors"
-              >
-                {t(`footer.portfolios.${key}`)}
-              </a>
+              <li key={key}>
+                <a href={url} target="_blank" rel="noopener noreferrer" className="tag text-fg-muted">
+                  {t(`footer.portfolios.${key}`)}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </footer>

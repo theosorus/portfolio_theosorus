@@ -1,19 +1,26 @@
 import { ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Download, Eye, Github, Linkedin, Mail } from 'lucide-react';
-import hobbiesInterestData from '../data/hobbies_interest.json';
+import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import projectsData from '../data/projects.json';
 import careerData from '../data/career.json';
 import { useCV } from '../hooks/useCV';
 import { useAge } from '../hooks/useAge';
+import { Fig, Label, SectionHeading } from './ui/Design';
+import { ArrowUpRight, DownloadIcon } from './ui/Icons';
+import Hobbies from './about/Hobbies';
+import Interests from './about/Interests';
+import Travel from './about/Travel';
 
-const MONO = { fontFamily: 'var(--font-mono)' };
-const DOMINE = { fontFamily: 'var(--font-domine)' };
 const EMAIL = 'theocastillo@yahoo.com';
 
 const LINKS = [
-  { name: 'GitHub', handle: 'theosorus', href: 'https://github.com/theosorus', icon: <Github size={16} strokeWidth={1.5} /> },
-  { name: 'LinkedIn', handle: 'theo-castillo', href: 'https://www.linkedin.com/in/theo-castillo/', icon: <Linkedin size={16} strokeWidth={1.5} /> },
+  { name: 'GitHub', handle: 'theosorus', href: 'https://github.com/theosorus', icon: <Github size={15} strokeWidth={1.5} /> },
+  {
+    name: 'LinkedIn',
+    handle: 'theo-castillo',
+    href: 'https://www.linkedin.com/in/theo-castillo/',
+    icon: <Linkedin size={15} strokeWidth={1.5} />,
+  },
   {
     name: 'Hugging Face',
     handle: 'Gazeux33',
@@ -44,21 +51,15 @@ const STATS = [
   { key: 'hackathons', value: projectsData.projects.filter((p) => p.type === 'Hackathon').length },
 ];
 
-const Card = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 sm:p-6 ${className}`}>
+const Panel = ({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) => (
+  <article id={id} className={`panel p-5 sm:p-6 ${className}`}>
     {children}
-  </div>
-);
-
-const Label = ({ children }: { children: ReactNode }) => (
-  <h3 className="mb-4 text-xs text-fg-dim" style={MONO}>
-    {children}
-  </h3>
+  </article>
 );
 
 const AboutMe = () => {
   const [t] = useTranslation('global');
-  const { download, view } = useCV();
+  const { download, view, thumb } = useCV();
   const { age, countdown } = useAge();
   const [emailCopied, setEmailCopied] = useState(false);
 
@@ -77,188 +78,147 @@ const AboutMe = () => {
     setTimeout(() => setEmailCopied(false), 1500);
   };
 
-  const { interests, hobbies } = hobbiesInterestData as {
-    interests: { key: string }[];
-    hobbies: { key: string; emoji?: string }[];
-  };
-
-  const linkRow =
-    'group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[15px] text-fg transition-colors hover:bg-white/[0.05]';
-
   return (
-    <section
-      id="about-me"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-24"
-    >
-      <h2 className="text-2xl md:text-3xl mb-8" style={DOMINE}>
-        {t('aboutme.section_title')}
-      </h2>
-      <div className="border-t border-white/[0.10]" />
+    <section id="about-me" className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-24">
+      <SectionHeading title={t('aboutme.section_title')} index="01" />
 
-      <div className="grid grid-cols-1 gap-4 pt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-        {/* Who: photo, intro, live age, CV */}
-        <Card className="flex flex-col gap-6 sm:flex-row md:col-span-2 lg:col-span-6">
-          <img
-            src="/island.webp"
-            alt="Théo Castillo"
-            width={900}
-            height={808}
-            loading="lazy"
-            className="aspect-[4/5] w-full rounded-xl object-cover sm:w-[42%] sm:flex-shrink-0"
-          />
+      {/* Same bento grid as before: who / now / next on top, then the
+          interests with their drawing across the full width, then travel
+          beside the hobbies and the links. */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+        {/* Who: photo, intro, live age, figures, CV */}
+        <Panel className="flex flex-col gap-6 sm:flex-row md:col-span-2 lg:col-span-6">
+          <Fig caption="FIG. 2" ratio="4 / 5" className="w-full self-start sm:w-[42%] sm:flex-shrink-0">
+            <img src="/island.webp" alt="Théo Castillo" width={900} height={808} loading="lazy" className="fig__img" />
+          </Fig>
           <div className="flex min-w-0 flex-1 flex-col">
-            <p className="text-xl leading-snug text-fg" style={DOMINE}>
-              {t('aboutme.description_before_age')} <span className="text-accent">{age} {t('aboutme.years_old')}</span>,{' '}
-              {t('aboutme.description_after_age')}
+            <Label>{t('aboutme.who_title')}</Label>
+            <p className="statement pt-4">
+              {t('aboutme.description_before_age')}{' '}
+              <span className="mark">
+                {age} {t('aboutme.years_old')}
+              </span>
+              , {t('aboutme.description_after_age')}
             </p>
-            <p className="mt-3 text-xs leading-5 text-fg-dim tabular-nums" style={MONO}>
-              {age + 1} {t('aboutme.years_old')} {t('aboutme.countdown_in')} {countdown.days}
-              {t('aboutme.countdown_days')} {pad(countdown.hours)}h{pad(countdown.minutes)}m{pad(countdown.seconds)}s
+            <p className="typeline mt-5 text-fg-muted">
+              <span className="square" aria-hidden />
+              <span>
+                {age + 1} {t('aboutme.years_old')} {t('aboutme.countdown_in')} {countdown.days}
+                {t('aboutme.countdown_days')} {pad(countdown.hours)}H{pad(countdown.minutes)}M{pad(countdown.seconds)}S
+              </span>
+              <span className="cursor-block text-accent" aria-hidden />
             </p>
 
-            <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-5">
+            <dl className="mt-5 grid grid-cols-3 gap-3">
               {STATS.map((stat) => (
-                <div key={stat.key} className="flex flex-col-reverse gap-1.5">
-                  <dt className="text-xs text-fg-dim" style={MONO}>
-                    {t(`aboutme.stats.${stat.key}`)}
-                  </dt>
-                  <dd className="text-[28px] leading-none text-fg tabular-nums" style={DOMINE}>
-                    {stat.value}
+                <div key={stat.key} className="flex flex-col-reverse gap-1.5 border-l border-white/[0.12] pl-3">
+                  <dt className="mono text-[11px] uppercase text-fg-dim">{t(`aboutme.stats.${stat.key}`)}</dt>
+                  <dd className="text-[30px] leading-none text-fg tabular-nums" style={{ fontFamily: 'var(--font-domine)' }}>
+                    {pad(stat.value)}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-6 flex flex-wrap gap-2 text-sm sm:mt-auto sm:pt-6" style={MONO}>
-              <button
-                type="button"
-                onClick={download}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-fg px-4 text-bg transition-colors hover:bg-white"
-              >
-                <Download size={16} strokeWidth={1.5} />
-                cv
+            {/* The CV, with its page in miniature: a click on the page opens it. */}
+            <div className="mt-6 flex items-center gap-3.5 sm:mt-auto sm:pt-6">
+              <button type="button" className="cv-page" onClick={view} aria-label={t('aboutme.cv.view')}>
+                <img src={thumb} alt="" width={260} height={368} loading="lazy" decoding="async" />
               </button>
-              <button
-                type="button"
-                onClick={view}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-4 text-fg transition-colors hover:border-white/[0.24] hover:bg-white/[0.07]"
-              >
-                <Eye size={16} strokeWidth={1.5} />
-                {t('aboutme.view_cv')}
-              </button>
+              <div className="min-w-0">
+                <p className="mono text-[11px] uppercase text-fg-dim">{t('aboutme.cv.meta')}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button type="button" className="cta cta--sm cta--quiet" onClick={download}>
+                    <DownloadIcon />
+                    {t('aboutme.download_cv')}
+                  </button>
+                  <button type="button" className="cta cta--sm cta--quiet" onClick={view}>
+                    {t('aboutme.view_cv')}
+                    <ArrowUpRight />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </Card>
+        </Panel>
 
         {/* Now */}
-        <Card className="lg:col-span-3">
+        <Panel className="lg:col-span-3">
           <Label>{t('aboutme.working_on_title')}</Label>
-          <ul className="space-y-4">
+          <ul className="link-rows">
             {NOW.map((item) => (
-              <li key={item.key} className="flex items-start gap-3">
+              <li key={item.key} className="flex items-start gap-3 py-4">
                 <img
                   src={item.logo}
                   alt=""
                   width={32}
                   height={32}
                   loading="lazy"
-                  className="h-8 w-8 flex-shrink-0 rounded-md bg-white object-contain p-0.5"
+                  className="h-8 w-8 flex-shrink-0 rounded-[2px] bg-white object-contain p-0.5"
                 />
                 <div className="min-w-0">
-                  <p className="text-[15px] leading-6 font-medium text-fg">{item.org}</p>
-                  <p className="text-sm leading-5 text-fg-muted">{t(`aboutme.now.${item.key}`)}</p>
+                  <p className="mono text-[13px] uppercase leading-5 text-fg">{item.org}</p>
+                  <p className="mt-0.5 text-[14.5px] leading-5 tracking-[-0.01em] text-fg-muted">
+                    {t(`aboutme.now.${item.key}`)}
+                  </p>
                 </div>
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
 
         {/* Next */}
-        <Card className="lg:col-span-3">
+        <Panel className="lg:col-span-3">
           <Label>{t('aboutme.future_title')}</Label>
-          <p className="text-lg leading-relaxed text-fg" style={DOMINE}>
-            {t('aboutme.future_description')}
-          </p>
-        </Card>
+          <p className="statement pt-4">{t('aboutme.future_description')}</p>
+        </Panel>
 
-        {/* Interests and hobbies in one card. Interests: accent dot, name in
-            Domine, what it means on the right (no numbering: not a ranking).
-            Hobbies follow as one line of type with accent slashes. */}
-        <Card className="md:col-span-2 lg:col-span-7">
-          <Label>{t('aboutme.interest_title')}</Label>
-          <ul>
-            {interests.map(({ key }) => (
-              <li
-                key={key}
-                className="grid grid-cols-[6px_minmax(0,1fr)] items-baseline gap-x-3 border-t border-white/[0.06] py-3 first:border-t-0 first:pt-0 sm:grid-cols-[6px_minmax(0,1fr)_auto]"
-              >
-                <span aria-hidden className="h-1.5 w-1.5 self-center rounded-full bg-accent/70" />
-                <span className="text-[17px] leading-6 text-fg" style={DOMINE}>
-                  {t(`aboutme.interests.${key}`)}
-                </span>
-                <span className="col-start-2 text-[13px] leading-5 text-fg-dim sm:col-start-3 sm:text-right">
-                  {t(`aboutme.interests_detail.${key}`, { defaultValue: '' })}
-                </span>
-              </li>
-            ))}
-          </ul>
+        {/* Interests, each with its animated drawing */}
+        <Panel className="md:col-span-2 lg:col-span-12">
+          <Interests />
+        </Panel>
 
-          <div className="mt-6 border-t border-white/[0.08] pt-5">
-            <Label>{t('aboutme.hobbies_title')}</Label>
-            {/* Each item carries its "/" in a 28px left gutter and the row is
-                shifted 28px left inside an overflow-hidden box, so the item
-                that starts a line has its slash clipped. */}
-            <div className="overflow-hidden">
-              <ul className="-ml-7 flex flex-wrap items-baseline gap-y-1 text-lg leading-relaxed text-fg" style={DOMINE}>
-                {hobbies.map(({ key }) => (
-                  <li
-                    key={key}
-                    className="relative whitespace-nowrap pl-7 before:absolute before:left-[10px] before:text-accent/70 before:content-['/']"
-                  >
-                    {t(`aboutme.hobbies.${key}`)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Card>
+        {/* Travel globe */}
+        <Panel className="md:col-span-2 lg:col-span-7">
+          <Travel />
+        </Panel>
 
-        {/* Links */}
-        <Card className="md:col-span-2 lg:col-span-5">
-          <Label>{t('aboutme.all_links')}</Label>
-          <ul className="-mx-3 space-y-0.5">
-            {LINKS.map((link) => (
-              <li key={link.name}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkRow}>
-                  <span className="flex w-5 flex-shrink-0 justify-center text-fg-muted">{link.icon}</span>
-                  <span className="group-hover:text-accent">{link.name}</span>
-                  <span className="min-w-0 truncate text-xs text-fg-dim" style={MONO}>
-                    {link.handle}
+        {/* Hobbies and links, stacked beside the globe */}
+        <div className="grid grid-cols-1 gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col lg:gap-5">
+          <Panel>
+            <Hobbies />
+          </Panel>
+
+          <Panel id="contact" className="lg:flex-1">
+            <Label>{t('aboutme.all_links')}</Label>
+            <ul className="link-rows pt-1">
+              {LINKS.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-row">
+                    <span className="link-row__logo" aria-hidden>
+                      {link.icon}
+                    </span>
+                    <span className="link-row__name">{link.name}</span>
+                    <span className="link-row__detail truncate">{link.handle}</span>
+                    <ArrowUpRight className="h-2.5 w-2.5 flex-none text-fg-muted" />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <button type="button" onClick={handleEmailCopy} aria-live="polite" className="link-row">
+                  <span className="link-row__logo" aria-hidden>
+                    <Mail size={15} strokeWidth={1.5} />
                   </span>
-                  <span aria-hidden className="ml-auto text-sm text-fg-dim group-hover:text-accent">
-                    ↗
+                  <span className="link-row__name min-w-0 truncate normal-case">{EMAIL}</span>
+                  <span className="ml-auto inline-flex flex-none items-center gap-1.5 text-[12px] text-fg-muted">
+                    {emailCopied ? <Check size={13} strokeWidth={1.75} /> : <Copy size={13} strokeWidth={1.5} />}
+                    {emailCopied ? t('aboutme.copied') : t('aboutme.copy')}
                   </span>
-                </a>
+                </button>
               </li>
-            ))}
-            <li>
-              <button type="button" onClick={handleEmailCopy} aria-live="polite" className={linkRow}>
-                <span className="flex w-5 flex-shrink-0 justify-center text-fg-muted">
-                  <Mail size={16} strokeWidth={1.5} />
-                </span>
-                <span className="min-w-0 truncate group-hover:text-accent">{EMAIL}</span>
-                <span
-                  className="ml-auto inline-flex flex-shrink-0 items-center gap-1.5 text-xs text-fg-dim group-hover:text-accent"
-                  style={MONO}
-                >
-                  {emailCopied ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.5} />}
-                  {emailCopied ? t('aboutme.copied') : t('aboutme.copy')}
-                </span>
-              </button>
-            </li>
-          </ul>
-        </Card>
-
+            </ul>
+          </Panel>
+        </div>
       </div>
     </section>
   );

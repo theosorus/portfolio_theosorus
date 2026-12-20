@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import careerData from '../data/career.json';
+import { Label, SectionHeading } from './ui/Design';
 
 interface CareerItem {
   start_date: string;
@@ -52,17 +53,17 @@ function parseLooseDate(value: string): Date | null {
 const PRESENT_WORDS = ['present', 'présent', 'current', 'now'];
 const MONO = { fontFamily: 'var(--font-mono)' };
 
-// Timeline geometry, in px so rail, dots and year labels line up. The year
+// Timeline geometry, in px so rail, markers and year labels line up. The year
 // column is just wide enough for "2026" in 12px mono, and the marker sits on
-// the card title's first line: card padding (24px, 28px from `sm`) + half of
-// the 28px title line = 38px / 42px. Below `sm` the year column is dropped and
-// the rail hugs the edge.
+// the card's first line (the dates): card padding (20px, 24px from `sm`) +
+// half of its 16px line = 28px / 32px. Below `sm` the year column is dropped
+// and the rail hugs the edge.
 const ITEM_PAD = 'pl-7 sm:pl-[56px]';
 const RAIL_X = 'left-[7px] sm:left-[42px]';
 const DOT_X = 'left-[3px] sm:left-[38px]';
-const DOT_Y = 'top-[34px] sm:top-[38px]';
-const YEAR_Y = 'top-[36px]';
-const RAIL_START = 'top-[38px] sm:top-[42px]';
+const DOT_Y = 'top-[24px] sm:top-[28px]';
+const YEAR_Y = 'top-[26px]';
+const RAIL_START = 'top-[28px] sm:top-[32px]';
 
 // Gap kept between the sticky education column and the viewport: below the
 // 56px navbar at the top, a little breathing room at the bottom.
@@ -152,13 +153,9 @@ const Career = () => {
     const end = formatDate(item.end_date);
     const ongoing = isOngoing(item);
     const upcoming = isUpcoming(item.start_date);
-    // Dates sit at the bottom right of the card, followed by the contract
-    // type and, for an entry that hasn't started yet, "upcoming".
-    const datesLine = [
-      `${start} – ${end}`,
-      ...item.tags.map((tag) => t(`career.tags.${tag}`)),
-      ...(upcoming ? [t('career.upcoming')] : []),
-    ].join(' · ');
+    // Dates open the card, followed by the contract type; "ongoing" and
+    // "upcoming" are chips after them.
+    const datesLine = [`${start} – ${end}`, ...item.tags.map((tag) => t(`career.tags.${tag}`))].join(' · ');
 
     const isFirst = index === 0;
     const isLast = index === list.length - 1;
@@ -169,8 +166,8 @@ const Career = () => {
     // into one line; the slice is accent-coloured while the entry is ongoing.
     // Full class names only: Tailwind can't see interpolated ones.
     const railShape = isLast
-      ? `${RAIL_START} h-24 bg-gradient-to-b to-transparent ${ongoing ? 'from-accent/70' : 'from-white/[0.15]'}`
-      : `${isFirst ? RAIL_START : 'top-0'} bottom-0 ${ongoing ? 'bg-accent/70' : 'bg-white/[0.15]'}`;
+      ? `${RAIL_START} h-24 bg-gradient-to-b to-transparent ${ongoing ? 'from-accent/70' : 'from-white/[0.18]'}`
+      : `${isFirst ? RAIL_START : 'top-0'} bottom-0 ${ongoing ? 'bg-accent/70' : 'bg-white/[0.18]'}`;
 
     return (
       <li key={id} className={`relative ${ITEM_PAD} ${isLast ? '' : 'pb-5'}`}>
@@ -178,7 +175,7 @@ const Career = () => {
 
         {showYear && year && (
           <span
-            className={`hidden sm:block absolute left-0 ${YEAR_Y} w-[30px] text-right text-xs leading-none font-medium ${
+            className={`hidden sm:block absolute left-0 ${YEAR_Y} w-[30px] text-right text-xs leading-none ${
               ongoing ? 'text-accent' : 'text-fg-muted'
             }`}
             style={MONO}
@@ -187,18 +184,30 @@ const Career = () => {
           </span>
         )}
 
+        {/* Square marker, like the squares used across the page. */}
         <span
           aria-hidden
-          className={`absolute ${DOT_X} ${DOT_Y} h-[9px] w-[9px] rounded-full ring-4 ring-bg ${
-            ongoing ? 'bg-accent' : 'bg-bg border border-fg-muted'
+          className={`absolute ${DOT_X} ${DOT_Y} h-[9px] w-[9px] ring-4 ring-bg ${
+            ongoing ? 'bg-accent outline outline-1 outline-fg' : 'bg-bg border border-fg-muted'
           }`}
         />
 
-        <article className="rounded-2xl bg-white p-6 text-gray-900 shadow-sm sm:p-7">
-          <header className="flex items-start justify-between gap-4">
+        {/* An entry in progress keeps its accent bar on the left edge. */}
+        <article
+          className={`panel p-5 sm:p-6 ${
+            ongoing ? 'before:absolute before:-left-px before:-top-px before:-bottom-px before:w-[3px] before:bg-accent' : ''
+          }`}
+        >
+          <p className="mono flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] uppercase leading-4 text-fg-muted">
+            <span className="tabular-nums">{datesLine}</span>
+            {ongoing && <span className="status">{t('career.ongoing')}</span>}
+            {upcoming && <span className="status status--soon">{t('career.upcoming')}</span>}
+          </p>
+
+          <header className="mt-3 flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h4 className="text-lg leading-7 font-semibold text-gray-900">{title}</h4>
-              <p className="mt-0.5 text-[15px] leading-6 font-medium text-gray-600">{location}</p>
+              <h4 className="entry-title text-fg">{title}</h4>
+              <p className="mt-1.5 text-[15px] leading-5 tracking-[-0.01em] text-fg-muted">{location}</p>
             </div>
             {item.image && (
               <img
@@ -207,16 +216,16 @@ const Career = () => {
                 width={44}
                 height={44}
                 loading="lazy"
-                className="h-11 w-11 flex-shrink-0 rounded-lg object-contain"
+                className="h-11 w-11 flex-shrink-0 rounded-[2px] border border-white/[0.16] bg-white object-contain p-1"
               />
             )}
           </header>
 
           {bullets && bullets.length > 0 && (
-            <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-gray-700">
+            <ul className="bullets mt-5">
               {bullets.map((b, i) => (
-                <li key={i} className="flex gap-3">
-                  <span aria-hidden className="mt-[0.7em] h-1 w-1 flex-shrink-0 rounded-full bg-gray-400" />
+                <li key={i}>
+                  <span aria-hidden className="square" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -224,33 +233,23 @@ const Career = () => {
           )}
 
           {!bullets && description && (
-            <p className="mt-5 text-[15px] leading-relaxed text-gray-700">{description}</p>
+            <p className="mt-5 text-[15.5px] leading-[1.3] tracking-[-0.01em] text-fg-muted">{description}</p>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center gap-1.5">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-md border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-700"
-                style={MONO}
-              >
-                {skill}
-              </span>
-            ))}
-            <span className="ml-auto flex items-center gap-3 pl-2">
+          {(skills.length > 0 || item.report) && (
+            <div className="mt-5 flex flex-wrap items-center gap-1">
+              {skills.map((skill) => (
+                <span key={skill} className="tag text-fg-muted">
+                  {skill}
+                </span>
+              ))}
               {item.report && (
-                <a
-                  href={item.report}
-                  download
-                  className="rounded-md border border-gray-200 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-900"
-                  style={MONO}
-                >
+                <a href={item.report} download className="text-link ml-auto pl-2">
                   {t('career.download_report')} ↗
                 </a>
               )}
-              <span className="whitespace-nowrap text-[13px] tabular-nums text-gray-500">{datesLine}</span>
-            </span>
-          </div>
+            </div>
+          )}
         </article>
       </li>
     );
@@ -262,12 +261,9 @@ const Career = () => {
 
   const renderColumn = (label: string, list: CareerItem[]) => (
     <div>
-      <h3
-        className={`mb-4 text-xs uppercase tracking-wider text-fg-dim ${ITEM_PAD}`}
-        style={MONO}
-      >
-        {label}
-      </h3>
+      <div className={`mb-5 ${ITEM_PAD}`}>
+        <Label action={String(list.length).padStart(2, '0')}>{label}</Label>
+      </div>
       <ol>{list.map((item, index) => renderItem(item, index, list))}</ol>
     </div>
   );
@@ -277,19 +273,13 @@ const Career = () => {
       id="career"
       className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-24"
     >
-      <h2
-        className="text-2xl md:text-3xl mb-8"
-        style={{ fontFamily: 'var(--font-domine)' }}
-      >
-        {t('career.title')}
-      </h2>
-      <div className="border-t border-white/[0.10]" />
+      <SectionHeading title={t('career.title')} index="02" />
 
       {/* Two columns, experience 7 : 5 education. From 85rem (1360px) the experience
           timeline hangs in the left margin (cards start on the heading's
           edge) and the split moves to 13 : 11, so education gets the extra
           width while experience stays as wide as before. */}
-      <div className="grid grid-cols-1 gap-12 pt-10 lg:grid-cols-12 lg:gap-6 min-[85rem]:-ml-[56px] min-[85rem]:grid-cols-[13fr_11fr]">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6 min-[85rem]:-ml-[56px] min-[85rem]:grid-cols-[13fr_11fr]">
         <div className="min-w-0 lg:col-span-7 min-[85rem]:col-span-1">
           {renderColumn(t('career.experience_title'), experience)}
         </div>

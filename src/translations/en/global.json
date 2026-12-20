@@ -19,9 +19,11 @@
             "ai": "ai",
             "freelance": "freelance",
             "student_club": "student club"
-        }
+        },
+        "ongoing": "ongoing"
     },
     "landpage": {
+        "hello": "Hi, I'm",
         "name_full": "Théo Castillo",
         "role_line": "Computer Science Engineer @ ENSEEIHT  |  AI/ML Engineer @ CNES",
         "role_part1": "Computer Science Engineer @ ENSEEIHT",
@@ -33,14 +35,15 @@
         "bio_and": " and ",
         "bio_production": "production",
         "bio_end": ".",
-        "cta_projects": "projects",
-        "cta_cv": "cv",
-        "cta_contact": "contact",
+        "cta_projects": "See projects",
+        "cta_cv": "Resume",
+        "cta_contact": "Contact me",
         "photo_alt": "Théo Castillo in front of an Ariane 5 rocket"
     },
     "aboutme": {
         "section_title": "About",
         "name": "Théo Castillo",
+        "who_title": "in brief",
         "description_before_age": "I'm",
         "years_old": "years old",
         "countdown_days": "d",
@@ -60,6 +63,7 @@
         "hobbies": {
             "f1": "Formula 1",
             "chess": "Chess",
+            "openfront": "OpenFront",
             "travel": "Traveling",
             "running": "Running",
             "mtg": "Magic: The Gathering",
@@ -92,6 +96,62 @@
             "projects": "projects",
             "experiences": "experiences",
             "hackathons": "hackathons"
+        },
+        "travel": {
+            "title": "TRAVEL",
+            "countries": "COUNTRIES",
+            "globe": "GLOBE",
+            "intro": "Eleven countries so far. Travelling taught me to plan, improvise, and ask strangers for help.",
+            "places": {
+                "japan": {
+                    "name": "Japan",
+                    "detail": "2.5-month research internship in Tokyo"
+                },
+                "nepal": {
+                    "name": "Nepal",
+                    "detail": "2-week Himalayan trek: 120 km, 7,000 m of elevation gain"
+                },
+                "china": {
+                    "name": "China",
+                    "detail": "2 weeks: Beijing, Chongqing, Zhangjiajie, Shanghai"
+                },
+                "iceland": {
+                    "name": "Iceland",
+                    "detail": "2-week road trip around the island"
+                },
+                "england": {
+                    "name": "England",
+                    "detail": "Several weekends of city visits"
+                },
+                "spain": {
+                    "name": "Spain",
+                    "detail": "Several weeks of holidays"
+                },
+                "croatia": {
+                    "name": "Croatia",
+                    "detail": "1 week of holidays"
+                },
+                "sardinia": {
+                    "name": "Sardinia (Italy)",
+                    "detail": "Holidays"
+                },
+                "belgium": {
+                    "name": "Belgium",
+                    "detail": "Belgian Grand Prix, Spa-Francorchamps, 2025"
+                },
+                "germany": {
+                    "name": "Germany",
+                    "detail": "Europa-Park"
+                },
+                "hungary": {
+                    "name": "Hungary",
+                    "detail": "1 week for the Hungarian Grand Prix, Budapest, 2024"
+                }
+            }
+        },
+        "cv": {
+            "view": "View resume",
+            "meta": "PDF · 1 page · English"
         }
     },
     "footer": {
@@ -276,7 +336,8 @@
         "batia": {
             "title": "BâtIA: IA for Impact Hackathon",
             "description": "Action Logement challenge at the IA for Impact Hackathon (La Mêlée, Toulouse), in a team of six. An explainable model (EBM) flags which equipment in a 1,100-home housing stock will fail within 9 months, catching 39 failures where age alone finds 17, inside a Vue + MapLibre app for managers and leadership."
-        }
+        },
+        "filter": "filter"
     },
     "legal_notice": {
         "title": "Legal Notice",

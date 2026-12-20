@@ -5,6 +5,7 @@ import AboutMe from "./components/AboutMe";
 import LandPage from "./components/LandPage";
 import Career from "./components/Career";
 import Footer from "./components/Footer";
+import Backdrop from "./components/Backdrop";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Analytics } from "@vercel/analytics/react"
@@ -31,7 +32,9 @@ function App() {
 
     <>
     <Analytics />
-    <main className="flex flex-col items-center pt-14 bg-bg">
+    <Backdrop />
+    {/* No background here: the backdrop's crosses show through from behind. */}
+    <main className="flex flex-col items-center pt-14">
       <NavBar />
       <LandPage />
       <AboutMe />

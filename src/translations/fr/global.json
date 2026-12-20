@@ -19,9 +19,11 @@
             "ai": "ia",
             "freelance": "freelance",
             "student_club": "club étudiant"
-        }
+        },
+        "ongoing": "en cours"
     },
     "landpage": {
+        "hello": "Bonjour, je suis",
         "name_full": "Théo Castillo",
         "role_line": "Ingénieur Informatique @ ENSEEIHT  |  Ingénieur IA/ML @ CNES",
         "role_part1": "Ingénieur Informatique @ ENSEEIHT",
@@ -33,14 +35,15 @@
         "bio_and": " et de la ",
         "bio_production": "production",
         "bio_end": ".",
-        "cta_projects": "projets",
-        "cta_cv": "cv",
-        "cta_contact": "contact",
+        "cta_projects": "Voir les projets",
+        "cta_cv": "CV",
+        "cta_contact": "Me contacter",
         "photo_alt": "Théo Castillo devant une fusée Ariane 5"
     },
     "aboutme": {
         "section_title": "Profil",
         "name": "Théo Castillo",
+        "who_title": "en bref",
         "description_before_age": "J'ai",
         "years_old": "ans",
         "countdown_days": "j",
@@ -60,6 +63,7 @@
         "hobbies": {
             "f1": "Formule 1",
             "chess": "Échecs",
+            "openfront": "OpenFront",
             "travel": "Voyages",
             "running": "Running",
             "mtg": "Magic: The Gathering",
@@ -92,6 +96,62 @@
             "projects": "projets",
             "experiences": "expériences",
             "hackathons": "hackathons"
+        },
+        "travel": {
+            "title": "VOYAGES",
+            "countries": "PAYS",
+            "globe": "GLOBE",
+            "intro": "Onze pays pour l'instant. Voyager m'a appris à planifier, à improviser et à demander de l'aide à des inconnus.",
+            "places": {
+                "japan": {
+                    "name": "Japon",
+                    "detail": "Stage de recherche de 2 mois et demi à Tokyo"
+                },
+                "nepal": {
+                    "name": "Népal",
+                    "detail": "Trek de 2 semaines dans l'Himalaya : 120 km, 7 000 m de dénivelé positif"
+                },
+                "china": {
+                    "name": "Chine",
+                    "detail": "2 semaines : Pékin, Chongqing, Zhangjiajie, Shanghai"
+                },
+                "iceland": {
+                    "name": "Islande",
+                    "detail": "Road trip de 2 semaines autour de l'île"
+                },
+                "england": {
+                    "name": "Angleterre",
+                    "detail": "Plusieurs week-ends à visiter des villes"
+                },
+                "spain": {
+                    "name": "Espagne",
+                    "detail": "Plusieurs semaines de vacances"
+                },
+                "croatia": {
+                    "name": "Croatie",
+                    "detail": "1 semaine de vacances"
+                },
+                "sardinia": {
+                    "name": "Sardaigne (Italie)",
+                    "detail": "Vacances"
+                },
+                "belgium": {
+                    "name": "Belgique",
+                    "detail": "Grand Prix de Belgique, Spa-Francorchamps, 2025"
+                },
+                "germany": {
+                    "name": "Allemagne",
+                    "detail": "Europa-Park"
+                },
+                "hungary": {
+                    "name": "Hongrie",
+                    "detail": "1 semaine pour le Grand Prix de Hongrie, Budapest, 2024"
+                }
+            }
+        },
+        "cv": {
+            "view": "Voir le CV",
+            "meta": "PDF · 1 page · Français"
         }
     },
     "footer": {
@@ -276,7 +336,8 @@
         "batia": {
             "title": "BâtIA : Hackathon IA for Impact",
             "description": "Défi Action Logement au Hackathon IA for Impact (La Mêlée, Toulouse), en équipe de six. Un modèle explicable (EBM) désigne les équipements d'un parc de 1 100 logements qui vont tomber en panne dans les 9 mois : 39 pannes captées contre 17 en se fiant à l'âge, dans une appli Vue + MapLibre pour gestionnaires et direction."
-        }
+        },
+        "filter": "filtre"
     },
     "legal_notice": {
         "title": "Mentions légales",

@@ -1,30 +1,9 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
-[id] {
-  scroll-margin-top: 4rem;
-}
-
-@theme {
-  --color-bg: #03224C;
-  --color-bg-elevated: #021A3B;
-  --color-fg: #F1F3F8;
-  --color-fg-muted: #B8C4DA;
-  --color-fg-dim: #6F82A0;
-  --color-hairline: rgba(255, 255, 255, 0.10);
-  --color-accent: #A78BFA;
-
-  --color-openai-dark-blue: #03224C;
-  --color-font-color: #F1F3F8;
-
-  --font-main: "Poppins", sans-serif;
-  --font-domine: "Domine", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
+/* ------------------------------------------------------------------
+   Fonts. Inter Tight and Geist Mono come from Fontsource (OFL, licences
+   next to the files); only the latin and latin-ext subsets are shipped.
+   ------------------------------------------------------------------ */
 @font-face {
   font-family: 'Domine';
   src: url('/fonts/domine/Domine-VariableFont_wght.ttf') format('truetype');
@@ -32,18 +11,1265 @@ html {
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono/JetBrainsMono-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 800;
+  font-family: 'Inter Tight Variable';
+  font-style: normal;
   font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-tight/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Tight Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-tight/inter-tight-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono/geist-mono-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono/geist-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------
+   Tokens. Tailwind's names (bg-bg, text-fg-muted...) stay as they were;
+   the short names below are the design system the components use, taken
+   from the dark theme of portfolio_v2.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #03224C;
+  --color-bg-elevated: #021A3B;
+  --color-fg: #F1F3F8;
+  --color-fg-muted: #B8C4DA;
+  --color-fg-dim: #8494B0;
+  --color-hairline: rgba(255, 255, 255, 0.10);
+  --color-accent: #A78BFA;
+
+  --color-openai-dark-blue: #03224C;
+  --color-font-color: #F1F3F8;
+
+  --font-main: 'Inter Tight Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-domine: 'Domine', Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #03224c;
+  --fg: #f1f3f8;
+  --muted: #b8c4da;
+  --dim: #8494b0;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-soft: rgba(255, 255, 255, 0.09);
+  --hl: #a78bfa;
+  --on-hl: #03224c;
+  --active: #c4b5fd;
+  --on-active: #03224c;
+  --frame: #021a3b;
+  --panel: rgba(2, 26, 59, 0.78);
+  --art-bg: #03224c;
+  --dot: rgba(241, 243, 248, 0.3);
+  /* Small marks (crosses, squares, frames) and drawing strokes. */
+  --detail: var(--fg);
+  --art-stroke: var(--fg);
+  --globe-mark: var(--hl);
+  --sans: var(--font-main);
+  --mono: var(--font-mono);
+  --display: var(--font-domine);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Background crosses: tile size and how fast they drift when scrolling. */
+  --tile: 120px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body {
   font-family: var(--font-main);
-  background-color: var(--color-bg);
-  color: var(--color-fg);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--hl);
+  color: var(--on-hl);
+}
+
+:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
 }
 
 .simple-parallax-container {
   height: 100% !important;
+}
+
+@layer components {
+  .mono {
+    font-family: var(--mono);
+  }
+
+  /* ----------------------------------------------------------------
+     Backdrop: a wash of light in the top corner and a grid of faint
+     "+" marks behind the page. The marks drift slower than the page
+     when scrolling, and light up in violet around the mouse.
+     ---------------------------------------------------------------- */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 85% 0%, #0a3166 0%, transparent 70%),
+      radial-gradient(45% 40% at 0% 100%, #062a5a 0%, transparent 70%),
+      var(--bg);
+  }
+
+  .backdrop__grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(100% + var(--tile));
+    transform: translate3d(0, var(--shift, 0px), 0);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60.5 55v11M55 60.5h11' stroke='%23f1f3f8' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: var(--tile) var(--tile);
+    background-position: 50% 0;
+    opacity: 0.16;
+    will-change: transform;
+  }
+
+  .backdrop__grid--lit {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60.5 53v15M53 60.5h15' stroke='%23a78bfa' stroke-width='1.4'/%3E%3C/svg%3E");
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, 0.8) 35%, transparent 100%);
+    mask-image: radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, 0.8) 35%, transparent 100%);
+  }
+
+  /* ----------------------------------------------------------------
+     Registration marks
+     ---------------------------------------------------------------- */
+  .cross-row {
+    position: relative;
+    height: 0;
+  }
+
+  .cross {
+    position: absolute;
+    top: 0;
+    width: 11px;
+    height: 11px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cross::before,
+  .cross::after {
+    content: '';
+    position: absolute;
+    background: var(--detail);
+  }
+
+  .cross::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+  }
+
+  .cross::after {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+  }
+
+  /* Hairline with a cross at each end, under each section title. */
+  .rule {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+
+  .rule .cross-row {
+    top: -0.5px;
+  }
+
+  /* ----------------------------------------------------------------
+     Section titles
+     ---------------------------------------------------------------- */
+  .section-title {
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--display);
+    font-size: clamp(40px, 4.6vw, 72px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-left: -0.03em;
+  }
+
+  .section-title sup {
+    margin-left: 0.14em;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--muted);
+    top: 0;
+  }
+
+  .section-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+
+  /* ----------------------------------------------------------------
+     Labels, squares, tags, buttons
+     ---------------------------------------------------------------- */
+  .label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .label__text::before {
+    content: '/';
+    margin-right: 1ch;
+    color: var(--hl);
+  }
+
+  .label__action {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .square {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--detail);
+    transition: background-color 0.15s;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    padding: 2px 5px 1px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .tag--more {
+    border-style: dashed;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    a.tag:hover,
+    button.tag:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+      border-color: var(--hl);
+    }
+  }
+
+  /* Filter chips above the projects. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .chip__count {
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+
+  @media (hover: hover) {
+    .chip:hover {
+      color: var(--fg);
+      border-color: var(--detail);
+    }
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--hl);
+    color: var(--on-hl);
+    border-color: var(--hl);
+  }
+
+  .chip[aria-pressed='true'] .chip__count {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  /* Call to action: monospace and square-cornered. */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--fg);
+    border: 1px solid var(--fg);
+    border-radius: 2px;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  @media (hover: hover) {
+    .cta:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+      border-color: var(--hl);
+    }
+  }
+
+  .cta--primary {
+    background: var(--hl);
+    color: var(--on-hl);
+    border-color: var(--hl);
+  }
+
+  @media (hover: hover) {
+    .cta--primary:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+  }
+
+  .cta--sm {
+    height: 34px;
+    padding: 0 12px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .cta--quiet {
+    border-color: var(--line);
+  }
+
+  .cta__badge {
+    padding: 2px 4px 1px;
+    font-size: 10px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0.75;
+  }
+
+  .cta svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    overflow: visible;
+  }
+
+  .cta .icon-shift {
+    transition: translate 0.2s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .cta:hover .icon-shift--down {
+      translate: 0 2px;
+    }
+
+    .cta:hover .icon-shift--right {
+      translate: 2px 0;
+    }
+  }
+
+  .cursor-block {
+    display: inline-block;
+    width: 0.62em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: currentColor;
+    animation: blink 1.05s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Violet highlighter behind a few words. */
+  .mark {
+    color: var(--on-hl);
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 100% 100%;
+  }
+
+  /* ----------------------------------------------------------------
+     FIG frame
+     ---------------------------------------------------------------- */
+  .fig {
+    border: 1px solid var(--detail);
+    background: var(--frame);
+    padding: 0 4px 4px;
+  }
+
+  .fig__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 22px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+
+  .fig__icon {
+    display: inline-flex;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .fig__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: hover) {
+    button.fig__icon:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+    }
+  }
+
+  .fig__caption {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fig__body {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--detail);
+    background-color: var(--art-bg);
+    background-image: radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+  }
+
+  .fig__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fig__foot {
+    padding: 14px 8px 8px;
+  }
+
+  /* Many frames side by side (projects): quieter lines until pointed at. */
+  .fig--soft {
+    --detail: rgba(241, 243, 248, 0.3);
+    transition: border-color 0.2s;
+  }
+
+  .fig--soft .fig__body {
+    border-color: rgba(241, 243, 248, 0.18);
+    transition: border-color 0.2s;
+  }
+
+  /* ----------------------------------------------------------------
+     Panels (the cards of the classic layout, squared off)
+     ---------------------------------------------------------------- */
+  .panel {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+
+  .statement {
+    font-size: clamp(21px, calc(0.55vw + 15px), 27px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .typeline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The CV, with its page in miniature. */
+  .cv-page {
+    flex: none;
+    display: block;
+    width: 44px;
+    background: #fff;
+    border: 1px solid var(--line);
+    outline: 1px solid transparent;
+    outline-offset: 2px;
+    transition:
+      translate 0.2s var(--ease),
+      outline-color 0.15s;
+  }
+
+  .cv-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (hover: hover) {
+    .cv-page:hover {
+      translate: 0 -2px;
+      outline-color: var(--hl);
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Rows (interests, links, now)
+     ---------------------------------------------------------------- */
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .link-row__detail {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 14px;
+    text-transform: none;
+    color: var(--muted);
+    text-align: right;
+    letter-spacing: -0.01em;
+  }
+
+  /* Site logo in a small square frame, in place of the square bullet. */
+  .link-row__logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--fg);
+    background: var(--frame);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    transition: border-color 0.15s;
+  }
+
+  @media (hover: hover) {
+    a.link-row:hover .link-row__logo,
+    button.link-row:hover .link-row__logo {
+      border-color: var(--hl);
+    }
+  }
+
+  .link-rows > li {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .link-rows > li:last-child {
+    border-bottom: 0;
+  }
+
+  @media (hover: hover) {
+    a.link-row:hover .square,
+    button.link-row:hover .square {
+      background: var(--hl);
+      outline: 1px solid var(--fg);
+    }
+
+    a.link-row:hover .link-row__name,
+    button.link-row:hover .link-row__name {
+      color: var(--hl);
+    }
+  }
+
+  .interest-row.is-active .square {
+    background: var(--hl);
+    outline: 1px solid var(--fg);
+  }
+
+  .interest-row.is-active .link-row__name {
+    color: var(--hl);
+  }
+
+  .interest-art,
+  .globe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .globe {
+    cursor: grab;
+    /* Vertical swipes still scroll the page; horizontal ones turn the globe. */
+    touch-action: pan-y;
+  }
+
+  .globe--drag {
+    cursor: grabbing;
+  }
+
+  /* ----------------------------------------------------------------
+     Travel
+     ---------------------------------------------------------------- */
+  .travel__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .travel__list li {
+    flex: 1;
+    display: flex;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .travel__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 22px;
+    padding: 0 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .travel__n {
+    color: var(--dim);
+  }
+
+  .travel__row.is-active {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+
+  .travel__row.is-active .travel__n {
+    color: inherit;
+  }
+
+  /* Narrow screens: the list goes under the globe in two columns, rows sized for a finger. */
+  @media (max-width: 479px) {
+    .travel__row {
+      min-height: 34px;
+    }
+  }
+
+  .travel__caption {
+    align-items: flex-start;
+    min-height: 3.9em;
+    line-height: 1.35;
+  }
+
+  .travel__caption .square {
+    margin-top: 0.25em;
+  }
+
+  /* ----------------------------------------------------------------
+     Out of work: tags with a small line drawing that moves on hover
+     ---------------------------------------------------------------- */
+  .hobby-tag {
+    --hobby-bg: var(--frame);
+    gap: 5px;
+    padding: 3px 7px 3px 4px;
+    font-size: 11px;
+    border-color: var(--line);
+    background: var(--frame);
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .hobby-tag__icon {
+    width: 20px;
+    height: 15px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hobby-tag__icon * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hobby-tag:hover {
+    --hobby-bg: var(--hl);
+    background: var(--hl);
+    color: var(--on-hl);
+    border-color: var(--hl);
+  }
+
+  .hobby-tag .ic-fill {
+    fill: currentColor;
+  }
+
+  .hobby-tag .ic-bg {
+    fill: var(--hobby-bg);
+  }
+
+  .ic-flag {
+    transform-origin: 16px 15px;
+  }
+
+  .hobby-tag:hover .ic-flag {
+    animation: ic-wave 0.7s ease-in-out infinite alternate;
+  }
+
+  @keyframes ic-wave {
+    from {
+      transform: skewY(-7deg) scaleX(0.94);
+    }
+    to {
+      transform: skewY(5deg) scaleX(1);
+    }
+  }
+
+  .ic-card {
+    transform-origin: 32px 42px;
+    transition: rotate 0.3s ease;
+  }
+
+  .ic-card--l {
+    rotate: -14deg;
+  }
+
+  .ic-card--r {
+    rotate: 14deg;
+  }
+
+  .hobby-tag:hover .ic-card--l {
+    rotate: -28deg;
+  }
+
+  .hobby-tag:hover .ic-card--r {
+    rotate: 28deg;
+  }
+
+  .hobby-tag:hover .ic-pawn {
+    animation: ic-hop 0.9s ease-in-out infinite;
+  }
+
+  @keyframes ic-hop {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    40% {
+      translate: 0 -6px;
+    }
+    60% {
+      translate: 0 -6px;
+    }
+  }
+
+  .ic-front {
+    fill: currentColor;
+    stroke: none;
+    opacity: 0.35;
+    transform-origin: 6px 24px;
+    transition: scale 0.6s ease;
+  }
+
+  .hobby-tag:hover .ic-front {
+    scale: 1.85 1;
+  }
+
+  .ic-meridian {
+    transform-origin: 32px 24px;
+    scale: 0.45 1;
+  }
+
+  .ic-meridian--b {
+    scale: 0.9 1;
+  }
+
+  .hobby-tag:hover .ic-meridian {
+    animation: ic-spin 1.6s linear infinite;
+  }
+
+  .hobby-tag:hover .ic-meridian--b {
+    animation-delay: -0.8s;
+  }
+
+  @keyframes ic-spin {
+    from {
+      scale: 1 1;
+    }
+    to {
+      scale: -1 1;
+    }
+  }
+
+  .ic-hand {
+    transform-origin: 32px 27px;
+  }
+
+  .hobby-tag:hover .ic-hand {
+    animation: ic-tick 1.2s linear infinite;
+  }
+
+  @keyframes ic-tick {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .ic-deck {
+    stroke-width: 3;
+  }
+
+  .ic-ground {
+    stroke-dasharray: 2 4;
+  }
+
+  .ic-board {
+    transform-origin: 44px 33px;
+  }
+
+  .hobby-tag:hover .ic-board {
+    animation: ic-ollie 1s ease-in-out infinite;
+  }
+
+  @keyframes ic-ollie {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    30% {
+      translate: 0 -7px;
+      rotate: -14deg;
+    }
+    55% {
+      translate: 0 -10px;
+      rotate: 3deg;
+    }
+    80% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+
+  .ic-mask {
+    transition: rotate 0.3s ease;
+  }
+
+  .ic-mask--sad {
+    rotate: -12deg;
+  }
+
+  .ic-mask--happy {
+    rotate: 12deg;
+  }
+
+  .hobby-tag:hover .ic-mask--sad {
+    rotate: -26deg;
+  }
+
+  .hobby-tag:hover .ic-mask--happy {
+    rotate: 24deg;
+  }
+
+  .ic-sat {
+    transform-origin: 32px 25px;
+    transition: rotate 0.4s ease;
+  }
+
+  .ic-wave {
+    opacity: 0.35;
+  }
+
+  .hobby-tag:hover .ic-sat {
+    rotate: -10deg;
+  }
+
+  .hobby-tag:hover .ic-wave {
+    animation: ic-signal 1s ease-in-out infinite;
+  }
+
+  .hobby-tag:hover .ic-wave--b {
+    animation-delay: 0.25s;
+  }
+
+  @keyframes ic-signal {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Hero
+     ---------------------------------------------------------------- */
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(46px, 6.2vw, 92px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    margin-left: -0.04em;
+  }
+
+  .scramble {
+    position: relative;
+    display: inline-block;
+  }
+
+  .scramble__ghost {
+    visibility: hidden;
+  }
+
+  .scramble__live {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .hero-cursor {
+    display: inline-block;
+    width: 0.36em;
+    height: 0.075em;
+    margin-left: 0.1em;
+    background: var(--hl);
+    animation: blink 1.05s steps(1) infinite;
+  }
+
+  .lede {
+    font-size: clamp(19px, calc(0.7vw + 13px), 25px);
+    font-weight: 430;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--muted);
+  }
+
+  .lede strong {
+    font-weight: 620;
+    color: var(--fg);
+  }
+
+  /* ----------------------------------------------------------------
+     Projects
+     ---------------------------------------------------------------- */
+  /* Project titles in the body face (Inter Tight), easier to read than Domine at this size. */
+  .project-title {
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .project-title__text {
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 100%;
+    transition:
+      background-size 0.35s var(--ease),
+      color 0.2s;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  @media (hover: hover) {
+    .project-card:hover {
+      --detail: var(--hl);
+    }
+
+    .project-card:hover .fig__body {
+      border-color: var(--hl);
+    }
+
+    .project-card:hover .project-title__text {
+      background-size: 100% 100%;
+      color: var(--on-hl);
+    }
+  }
+
+  .project-card:focus-within {
+    --detail: var(--hl);
+  }
+
+  .star-icon {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    fill: var(--hl);
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: miter;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--fg);
+    padding: 1px 2px;
+    margin: 0 -2px;
+  }
+
+  @media (hover: hover) {
+    .text-link:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Career
+     ---------------------------------------------------------------- */
+  /* Career titles stay in the body face (Inter Tight), as on the classic site. */
+  .entry-title {
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .status {
+    padding: 2px 5px 1px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--on-hl);
+    background: var(--hl);
+    border-radius: 2px;
+  }
+
+  .status--soon {
+    color: var(--on-active);
+    background: var(--active);
+  }
+
+  .bullets li {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 15.5px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .bullets li:first-child {
+    padding-top: 0;
+  }
+
+  .bullets li:last-child {
+    border-bottom: 0;
+  }
+
+  .bullets .square {
+    width: 5px;
+    height: 5px;
+    margin-top: 0.5em;
+    background: var(--hl);
+  }
+
+  /* Nav links and language switch. */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 2px;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .nav-link__n {
+    color: var(--hl);
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+    }
+
+    .nav-link:hover .nav-link__n {
+      color: inherit;
+    }
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    padding: 0 3px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+
+  .lang-switch button {
+    height: 20px;
+    padding: 0 6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  @media (hover: hover) {
+    .lang-switch button:hover {
+      color: var(--fg);
+      outline: 1px solid var(--detail);
+    }
+  }
+
+  .lang-switch button[aria-checked='true'] {
+    background: var(--hl);
+    color: var(--on-hl);
+    outline: none;
+  }
+
+  .logo-mark {
+    width: 13px;
+    height: 11px;
+    background: var(--hl);
+    clip-path: polygon(0 0, 45% 0, 55% 18%, 100% 18%, 100% 100%, 0 100%);
+  }
+}
+
+/* Touch screens: a pressed control lights up while the finger is on it. */
+@media (hover: none) {
+  .cta:active,
+  .chip:active,
+  a.tag:active,
+  .text-link:active,
+  .nav-link:active {
+    background: var(--hl);
+    color: var(--on-hl);
+    border-color: var(--hl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

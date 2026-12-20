@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import { startFavicon } from './lib/favicon'
 import MentionsLegales from './components/MentionsLegales.tsx'
 
 import global_en from './translations/en/global.json'
@@ -30,6 +31,8 @@ if (savedLanguage) {
 i18next.on('languageChanged', (lng) => {
   localStorage.setItem('language', lng);
 });
+
+startFavicon()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -10,6 +10,7 @@
     { "key": "f1", "emoji": "" },
     { "key": "mtg", "emoji": "" },
     { "key": "chess", "emoji": "" },
+    { "key": "openfront", "emoji": "", "href": "https://openfront.io/" },
     { "key": "travel", "emoji": "" },
     { "key": "running", "emoji": "" },
     { "key": "skate", "emoji": "" },
