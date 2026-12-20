@@ -82,6 +82,11 @@
   --on-active: #03224c;
   --frame: #021a3b;
   --panel: rgba(2, 26, 59, 0.78);
+  --shadow: rgba(0, 0, 0, 0.4);
+  /* Space between the shell window and the edges of the screen. */
+  --gutter: 12px;
+  /* Inside of the extruded letters under the footer. */
+  --extrude-fill: #03224c;
   --art-bg: #03224c;
   --dot: rgba(241, 243, 248, 0.3);
   /* Small marks (crosses, squares, frames) and drawing strokes. */
@@ -121,9 +126,12 @@ body {
   color: var(--on-hl);
 }
 
-:focus-visible {
-  outline: 2px solid var(--hl);
-  outline-offset: 2px;
+/* In the base layer so a component (the shell's prompt) can turn it off. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--hl);
+    outline-offset: 2px;
+  }
 }
 
 .simple-parallax-container {
@@ -450,6 +458,10 @@ body {
     .cta:hover .icon-shift--right {
       translate: 2px 0;
     }
+
+    .cta:hover .icon-shift--up {
+      translate: 0 -2px;
+    }
   }
 
   .cursor-block {
@@ -528,6 +540,147 @@ body {
     background-image: radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px);
     background-size: 22px 22px;
     background-position: 11px 11px;
+  }
+
+  .fig__body > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* FIG. 5: the 10-20 electrode map, framed in the bottom-right corner. */
+  .eeg-inset {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    width: 28%;
+    max-width: 144px;
+    min-width: 100px;
+    background: var(--frame);
+    border: 1px solid var(--detail);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  /* A turning head needs more room than the flat map. */
+  .eeg-inset--head {
+    width: 32%;
+    max-width: 164px;
+  }
+
+  .eeg-inset__bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 5px 2px;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eeg-inset__channel {
+    color: var(--hl);
+  }
+
+  .head3d {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .eeg-map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .eeg-map__head {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .eeg-map__guide {
+    fill: none;
+    stroke: var(--fg);
+    stroke-opacity: 0.28;
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .eeg-map__electrode circle {
+    fill: var(--frame);
+    stroke: var(--fg);
+    stroke-opacity: 0.45;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill 0.2s,
+      stroke-opacity 0.2s;
+  }
+
+  .eeg-map__electrode.is-recorded circle {
+    stroke-opacity: 1;
+    cursor: pointer;
+  }
+
+  .eeg-map__electrode.is-active circle {
+    fill: var(--hl);
+  }
+
+  .eeg-map__electrode.is-active .eeg-map__pulse {
+    fill: none;
+    stroke: var(--hl);
+    stroke-opacity: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eeg-pulse 1.4s var(--ease) infinite;
+  }
+
+  @keyframes eeg-pulse {
+    from {
+      transform: scale(0.9);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  /* Channel names in the left gutter of the traces; the active one in violet. */
+  .wave__label {
+    fill: var(--muted);
+    font-family: var(--mono);
+    font-size: 7px;
+    text-transform: uppercase;
+  }
+
+  .wave--active .wave__label {
+    fill: var(--hl);
+  }
+
+  .wave--active .art-line {
+    stroke: var(--hl);
+    stroke-width: 1.6;
+  }
+
+  .art-line--faint {
+    stroke-opacity: 0.3;
+  }
+
+  /* Line drawings (FIG. 5 waves), one hairline whatever the scale. */
+  .art-line {
+    fill: none;
+    stroke: var(--art-stroke);
+    stroke-width: 0.9;
+    vector-effect: non-scaling-stroke;
   }
 
   .fig__img {
@@ -1239,11 +1392,210 @@ body {
     outline: none;
   }
 
+  /* ----------------------------------------------------------------
+     Shell window (from portfolio_v2)
+     ---------------------------------------------------------------- */
+  .window {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--fg);
+    background: var(--frame);
+    padding: 0 4px 4px;
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
+
+  .window--shell {
+    right: var(--gutter);
+    bottom: var(--gutter);
+    width: min(720px, calc(100vw - var(--gutter) * 2));
+    height: min(480px, calc(100vh - 80px));
+  }
+
+  .window__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .window--shell .window__bar {
+    cursor: grab;
+  }
+
+  .window__title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .window__icons {
+    display: flex;
+    gap: 3px;
+  }
+
+  .window__close {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+  }
+
+  .window__close:hover {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+
+  .window__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--fg);
+  }
+
+  .terminal {
+    padding: 10px 10px 14px;
+    background: #1e1e1e;
+    color: #eaeaea;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.45;
+    cursor: text;
+  }
+
+  .terminal pre {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .terminal__banner {
+    line-height: 1.15;
+    white-space: pre !important;
+    overflow-x: auto;
+  }
+
+  .terminal__rule {
+    border: 0;
+    border-top: 1px dashed #eaeaea66;
+    margin: 8px 0;
+  }
+
+  .terminal__err {
+    color: #ff9d8a;
+  }
+
+  .terminal__in {
+    color: #fff;
+  }
+
+  .terminal__in::before,
+  .terminal__prompt::before {
+    content: '$ ';
+    color: var(--hl);
+  }
+
+  .terminal__prompt {
+    display: flex;
+  }
+
+  .terminal__input {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.6ch;
+    padding: 0;
+    font: inherit;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    outline: none;
+    caret-color: var(--hl);
+  }
+
+  /* "[S] SHELL" in the bar: needs a keyboard, so not on touch screens. */
+  .nav-shell__key {
+    color: var(--hl);
+  }
+
+  .nav-shell[aria-expanded='true'] {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+
+  .nav-shell[aria-expanded='true'] .nav-shell__key {
+    color: inherit;
+  }
+
+  @media (hover: hover) {
+    .nav-shell:hover .nav-shell__key {
+      color: inherit;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .nav-shell {
+      display: none !important;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Closing word under the footer (from portfolio_v2)
+     ---------------------------------------------------------------- */
+  /* Lower half of the window only; the spacer under the footer matches it. */
+  .finale {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 100%;
+    height: 50vh;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .finale--on {
+    visibility: visible;
+  }
+
   .logo-mark {
     width: 13px;
     height: 11px;
     background: var(--hl);
     clip-path: polygon(0 0, 45% 0, 55% 18%, 100% 18%, 100% 100%, 0 100%);
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --gutter: 10px;
+  }
+
+  .window--shell {
+    height: min(420px, calc(100vh - 60px));
+  }
+
+  .window__bar {
+    height: 34px;
+  }
+
+  .window__close {
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+  }
+
+  .window__close svg {
+    width: 18px;
+    height: 18px;
   }
 }
 

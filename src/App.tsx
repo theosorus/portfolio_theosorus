@@ -1,4 +1,5 @@
 import "./App.css";
+import { useCallback, useEffect, useState } from "react";
 import NavBar from "./components/NavBar";
 import Projects from "./components/ProjectsPage";
 import AboutMe from "./components/AboutMe";
@@ -6,6 +7,8 @@ import LandPage from "./components/LandPage";
 import Career from "./components/Career";
 import Footer from "./components/Footer";
 import Backdrop from "./components/Backdrop";
+import Shell from "./components/Shell";
+import { isTypingTarget } from "./lib/scroll";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Analytics } from "@vercel/analytics/react"
@@ -28,6 +31,23 @@ if (typeof window !== 'undefined') {
 }
 
 function App() {
+  const [shellOpen, setShellOpen] = useState(false);
+  const toggleShell = useCallback(() => setShellOpen((open) => !open), []);
+  const closeShell = useCallback(() => setShellOpen(false), []);
+
+  // "S" opens or closes the shell, as in portfolio_v2 (not while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTypingTarget(e.target)) return;
+      if (e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        toggleShell();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [toggleShell]);
+
   return (
 
     <>
@@ -35,13 +55,14 @@ function App() {
     <Backdrop />
     {/* No background here: the backdrop's crosses show through from behind. */}
     <main className="flex flex-col items-center pt-14">
-      <NavBar />
+      <NavBar shellOpen={shellOpen} onToggleShell={toggleShell} />
       <LandPage />
       <AboutMe />
       <Career />
       <Projects />
       <Footer />
     </main>
+    {shellOpen && <Shell onClose={closeShell} />}
     </>
   );
 }

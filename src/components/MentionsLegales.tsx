@@ -29,6 +29,10 @@ const MentionsLegales = () => {
       heading: t('legal_notice.ip_heading'),
       body: t('legal_notice.ip_body'),
     },
+    {
+      heading: t('legal_notice.credits_heading'),
+      body: t('legal_notice.credits_head'),
+    },
   ];
 
   return (
@@ -103,6 +107,7 @@ const MentionsLegales = () => {
                 <li>{t('legal_notice.processor_gtm')}</li>
                 <li>{t('legal_notice.processor_vercel')}</li>
                 <li>{t('legal_notice.processor_cloudflare')}</li>
+                <li>{t('legal_notice.processor_github')}</li>
               </ul>
             </div>
           </div>

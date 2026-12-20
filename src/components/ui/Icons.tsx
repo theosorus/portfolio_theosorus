@@ -35,6 +35,12 @@ export const ArrowDown = ({ className = '' }: { className?: string }) => (
   </svg>
 );
 
+export const ArrowUp = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
+    <path d="M6 11V1M1.5 5.5L6 1l4.5 4.5" />
+  </svg>
+);
+
 export const DownloadIcon = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
     <path className="icon-shift icon-shift--down" d="M6 1v6.8M3 4.9l3 3 3-3" />
@@ -45,5 +51,20 @@ export const DownloadIcon = ({ className = '' }: { className?: string }) => (
 export const StarIcon = () => (
   <svg className="star-icon" viewBox="0 0 16 16" aria-hidden>
     <path d="M8 1.4L9.76 6.17 14.85 6.38 10.85 9.53 12.23 14.42 8 11.6 3.77 14.42 5.15 9.53 1.15 6.38 6.24 6.17Z" />
+  </svg>
+);
+
+export const CloseIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+    <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+  </svg>
+);
+
+export const WindowIcons = () => (
+  <svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+    <rect x="1.5" y="1.5" width="11" height="11" />
+    <path d="M1.5 7h11M7 1.5v11" />
+    <rect x="17.5" y="1.5" width="11" height="11" />
+    <rect x="20" y="4" width="6" height="6" fill="currentColor" />
   </svg>
 );

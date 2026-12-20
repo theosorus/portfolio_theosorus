@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import careerData from '../data/career.json';
 import { Label, SectionHeading } from './ui/Design';
+import BrainSignals from './BrainSignals';
 
 interface CareerItem {
   start_date: string;
@@ -286,6 +287,8 @@ const Career = () => {
         <div className="min-w-0 lg:col-span-5 min-[85rem]:col-span-1">
           <div ref={stickyRef} className="lg:sticky" style={{ top: stickyTop }}>
             {renderColumn(t('career.education_title'), education)}
+            {/* Fills the room left beside the longer experience column. */}
+            <BrainSignals className={`mt-10 hidden lg:block ${ITEM_PAD}`} />
           </div>
         </div>
       </div>

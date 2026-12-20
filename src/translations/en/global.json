@@ -2,7 +2,8 @@
     "navbar": {
         "aboutme": "about",
         "career": "experience",
-        "projects": "projects"
+        "projects": "projects",
+        "shell": "shell"
     },
     "career": {
         "title": "Career",
@@ -20,7 +21,12 @@
             "freelance": "freelance",
             "student_club": "student club"
         },
-        "ongoing": "ongoing"
+        "ongoing": "ongoing",
+        "signals": {
+            "caption": "Brain signals",
+            "note": "Brain-computer interfaces at CNES",
+            "redraw": "Redraw"
+        }
     },
     "landpage": {
         "hello": "Hi, I'm",
@@ -155,7 +161,7 @@
         }
     },
     "footer": {
-        "back_to_top": "top",
+        "back_to_top_long": "Back to top",
         "see_also": "see also",
         "portfolios": {
             "zao": "zao",
@@ -166,7 +172,9 @@
             "elias": "elias",
             "mathieu": "mathieu"
         },
-        "legal_notice_link": "legal notice"
+        "legal_notice_link": "legal notice",
+        "sound_on": "sound on",
+        "sound_off": "sound off"
     },
     "projects": {
         "title": "Projects",
@@ -306,6 +314,7 @@
             "All": "All",
             "Personal": "Personal",
             "School": "School",
+            "Hackathon": "Hackathon",
             "AI": "AI",
             "Simulations": "Simulations",
             "Web": "Web",
@@ -356,7 +365,58 @@
         "processor_gtm": "Google Tag Manager / Google Analytics: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, D04 E5W5, Ireland.",
         "processor_vercel": "Vercel Analytics: Vercel Inc. (address above).",
         "processor_cloudflare": "Cloudflare Workers, used to fetch each project's GitHub star count: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.",
+        "processor_github": "GitHub API, called from your browser when the shell's \"stats\" command is used: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
         "ip_heading": "Intellectual property",
-        "ip_body": "The content of this site (text, project descriptions, visuals) belongs to Théo Castillo unless stated otherwise. Third-party technology logos shown as project tags are trademarks of their respective owners, used for illustration only."
+        "ip_body": "The content of this site (text, project descriptions, visuals) belongs to Théo Castillo unless stated otherwise. Third-party technology logos shown as project tags are trademarks of their respective owners, used for illustration only.",
+        "credits_heading": "Credits",
+        "credits_head": "3D head in the \"Brain signals\" figure: \"Infinite, 3D Head Scan\" by Lee Perry-Smith (www.ir-ltd.net), based on a work at www.triplegangers.com, licensed under Creative Commons Attribution 3.0 (CC BY 3.0), obtained via the three.js examples. The model was cropped under the neck and simplified for display."
+    },
+    "shell": {
+        "title": "SHELL",
+        "hint": "Type 'help' to see available commands.",
+        "close": "Close",
+        "unknown": "command not found: {{cmd}}. Type 'help'.",
+        "help": [
+            "help              this help",
+            "whoami            who am I",
+            "ls                site sections",
+            "cd <section>      jump to a section (about, career, projects, contact)",
+            "projects [word]   list projects, filtered by keyword",
+            "open <id>         open a project (GitHub or demo link)",
+            "career            career at a glance",
+            "stats             a few numbers",
+            "cv                open the resume",
+            "email             copy my email address",
+            "socials           my links",
+            "lang <fr|en>      switch language",
+            "clear             clear the screen",
+            "exit              close the shell"
+        ],
+        "whoami": "Théo Castillo, {{age}} years old. AI/ML engineering apprentice at CNES, engineering student at ENSEEIHT (Toulouse).",
+        "cd_ok": "→ {{section}}",
+        "cd_ko": "unknown section: {{section}}",
+        "open_ok": "opening {{url}}",
+        "open_ko": "project not found: {{id}}. Try 'projects'.",
+        "open_none": "{{id}} has no public link.",
+        "email_ok": "{{email}} copied to clipboard.",
+        "cv_ok": "opening the resume…",
+        "lang_ok": "language: {{lang}}",
+        "sudo": "Permission denied. Nice try.",
+        "count": "{{n}} project(s)",
+        "types_short": {
+            "Personal Project": "PERSONAL",
+            "School Project": "SCHOOL",
+            "Hackathon": "HACKATHON",
+            "Internship Project": "INTERNSHIP",
+            "Professional Project": "PRO"
+        },
+        "stats": {
+            "projects": "PROJECTS",
+            "hackathons": "HACKATHONS",
+            "experiences": "EXPERIENCES",
+            "age": "AGE",
+            "stars": "GITHUB STARS",
+            "repos": "PUBLIC REPOS"
+        }
     }
 }

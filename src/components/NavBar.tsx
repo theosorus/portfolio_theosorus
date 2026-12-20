@@ -6,7 +6,12 @@ const LANGUAGES = [
   { code: 'en', label: 'English' },
 ] as const;
 
-const NavBar = () => {
+interface NavBarProps {
+  shellOpen: boolean;
+  onToggleShell: () => void;
+}
+
+const NavBar = ({ shellOpen, onToggleShell }: NavBarProps) => {
   const [t, i18n] = useTranslation('global');
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -36,6 +41,16 @@ const NavBar = () => {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="nav-link nav-shell"
+            onClick={onToggleShell}
+            aria-expanded={shellOpen}
+            aria-controls="shell"
+          >
+            <span className="nav-shell__key">[S]</span>
+            {t('navbar.shell')}
+          </button>
         </div>
 
         {/* FR | EN switch; it only calls i18next. */}

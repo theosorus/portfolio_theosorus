@@ -6,7 +6,7 @@ import GithubStars from './GithubStars';
 import { SectionHeading } from './ui/Design';
 import { SlidersIcon, TerminalIcon } from './ui/Icons';
 
-const categories = ['All', 'Personal', 'School', 'AI', 'Simulations', 'Web', 'Software'];
+const categories = ['All', 'Personal', 'School', 'Hackathon', 'AI', 'Simulations', 'Web', 'Software'];
 
 const MAX_TAGS = 4;
 
@@ -19,8 +19,13 @@ const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const allProjects = projectsData.projects as Project[];
-  const inCategory = (cat: string) =>
-    cat === 'All' ? allProjects : allProjects.filter((p) => p.categories.includes(cat));
+  // "Hackathon" goes by the project's type, so a new hackathon shows up
+  // without being added to its categories too.
+  const inCategory = (cat: string) => {
+    if (cat === 'All') return allProjects;
+    if (cat === 'Hackathon') return allProjects.filter((p) => p.type === 'Hackathon');
+    return allProjects.filter((p) => p.categories.includes(cat));
+  };
   const currentProjects = inCategory(selectedCategory);
 
   return (

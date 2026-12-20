@@ -2,7 +2,8 @@
     "navbar": {
         "aboutme": "profil",
         "career": "parcours",
-        "projects": "projets"
+        "projects": "projets",
+        "shell": "shell"
     },
     "career": {
         "title": "Parcours",
@@ -20,7 +21,12 @@
             "freelance": "freelance",
             "student_club": "club étudiant"
         },
-        "ongoing": "en cours"
+        "ongoing": "en cours",
+        "signals": {
+            "caption": "Signaux cérébraux",
+            "note": "Interfaces cerveau-machine au CNES",
+            "redraw": "Redessiner"
+        }
     },
     "landpage": {
         "hello": "Bonjour, je suis",
@@ -155,7 +161,7 @@
         }
     },
     "footer": {
-        "back_to_top": "haut",
+        "back_to_top_long": "Retour en haut",
         "see_also": "voir aussi",
         "portfolios": {
             "zao": "zao",
@@ -166,7 +172,9 @@
             "elias": "elias",
             "mathieu": "mathieu"
         },
-        "legal_notice_link": "mentions légales"
+        "legal_notice_link": "mentions légales",
+        "sound_on": "son activé",
+        "sound_off": "son coupé"
     },
     "projects": {
         "title": "Projets",
@@ -306,6 +314,7 @@
             "All": "Tout",
             "Personal": "Personnel",
             "School": "Etude",
+            "Hackathon": "Hackathon",
             "AI": "IA",
             "Simulations": "Simulations",
             "Web": "Web",
@@ -356,7 +365,58 @@
         "processor_gtm": "Google Tag Manager / Google Analytics : Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, D04 E5W5, Irlande.",
         "processor_vercel": "Vercel Analytics : Vercel Inc. (adresse ci-dessus).",
         "processor_cloudflare": "Cloudflare Workers, utilisé pour récupérer le nombre d'étoiles GitHub de chaque projet : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.",
+        "processor_github": "API GitHub, appelée depuis votre navigateur quand la commande « stats » du shell est utilisée : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
         "ip_heading": "Propriété intellectuelle",
-        "ip_body": "Les contenus de ce site (textes, descriptions de projets, visuels) sont la propriété de Théo Castillo, sauf mention contraire. Les logos de technologies affichés comme tags de projets sont des marques déposées de leurs propriétaires respectifs, utilisés à titre illustratif uniquement."
+        "ip_body": "Les contenus de ce site (textes, descriptions de projets, visuels) sont la propriété de Théo Castillo, sauf mention contraire. Les logos de technologies affichés comme tags de projets sont des marques déposées de leurs propriétaires respectifs, utilisés à titre illustratif uniquement.",
+        "credits_heading": "Crédits",
+        "credits_head": "Tête 3D de la figure « Signaux cérébraux » : « Infinite, 3D Head Scan » de Lee Perry-Smith (www.ir-ltd.net), d'après un travail sur www.triplegangers.com, sous licence Creative Commons Attribution 3.0 (CC BY 3.0), obtenue via les exemples de three.js. Le modèle a été recadré sous le cou et simplifié pour l'affichage."
+    },
+    "shell": {
+        "title": "SHELL",
+        "hint": "Tapez 'help' pour voir les commandes disponibles.",
+        "close": "Fermer",
+        "unknown": "commande introuvable : {{cmd}}. Tapez 'help'.",
+        "help": [
+            "help              cette aide",
+            "whoami            qui suis-je",
+            "ls                sections du site",
+            "cd <section>      aller à une section (profil, parcours, projets, contact)",
+            "projects [mot]    liste des projets, filtrés par mot-clé",
+            "open <id>         ouvrir un projet (lien GitHub ou démo)",
+            "career            parcours en bref",
+            "stats             quelques chiffres",
+            "cv                ouvrir le CV",
+            "email             copier mon adresse e-mail",
+            "socials           mes liens",
+            "lang <fr|en>      changer de langue",
+            "clear             effacer l'écran",
+            "exit              fermer le shell"
+        ],
+        "whoami": "Théo Castillo, {{age}} ans. Apprenti ingénieur IA/ML au CNES, élève-ingénieur à l'ENSEEIHT (Toulouse).",
+        "cd_ok": "→ {{section}}",
+        "cd_ko": "section inconnue : {{section}}",
+        "open_ok": "ouverture de {{url}}",
+        "open_ko": "projet introuvable : {{id}}. Essayez 'projects'.",
+        "open_none": "{{id}} n'a pas de lien public.",
+        "email_ok": "{{email}} copié dans le presse-papiers.",
+        "cv_ok": "ouverture du CV…",
+        "lang_ok": "langue : {{lang}}",
+        "sudo": "Permission refusée. Bien essayé.",
+        "count": "{{n}} projet(s)",
+        "types_short": {
+            "Personal Project": "PERSO",
+            "School Project": "ÉCOLE",
+            "Hackathon": "HACKATHON",
+            "Internship Project": "STAGE",
+            "Professional Project": "PRO"
+        },
+        "stats": {
+            "projects": "PROJETS",
+            "hackathons": "HACKATHONS",
+            "experiences": "EXPÉRIENCES",
+            "age": "ÂGE",
+            "stars": "ÉTOILES GITHUB",
+            "repos": "DÉPÔTS PUBLICS"
+        }
     }
 }
