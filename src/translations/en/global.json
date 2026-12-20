@@ -259,6 +259,10 @@
             "Internship Project": "Internship Project"
         },
         "view_all_button": "View all of my projects",
+        "dynamic-workflow": {
+            "title": "Dynamic Workflow Runtime",
+            "description": "A runtime that runs Claude Code's dynamic workflows, JavaScript scripts that drive AI agents, on Claude Code, Codex and OpenCode. The script owns the control flow in an isolated node:vm realm, with a write-ahead journal, deterministic resume and per-harness permission planning. Comes with a native macOS app that draws workflows as editable graphs."
+        },
         "nanodeploy": {
             "title": "Nanodeploy",
             "description": "Self-hosted mini-Vercel for a 4 GB home server. Apps sleep at zero RAM and wake in a second, behind one login and one shared Postgres. Ships with a Claude skill that builds and deploys new apps from a prompt."

@@ -1,6 +1,55 @@
 {
     "projects": [
         {
+            "id": "dynamic-workflow",
+            "date": 2026,
+            "type": "Personal Project",
+            "title": "Dynamic Workflow Runtime",
+            "description": "A runtime that runs Claude Code's dynamic workflows, JavaScript scripts that drive AI agents, on Claude Code, Codex and OpenCode. The script owns the control flow in an isolated node:vm realm, with a write-ahead journal, deterministic resume and per-harness permission planning. Comes with a native macOS app that draws workflows as editable graphs.",
+            "tags": [
+                {
+                    "name": "TypeScript",
+                    "url": "https://www.typescriptlang.org/",
+                    "image": "/skills/ts.png"
+                },
+                {
+                    "name": "Node.js",
+                    "url": "https://nodejs.org/",
+                    "image": "/skills/nodejs.png"
+                },
+                {
+                    "name": "Claude Code",
+                    "url": "https://claude.com/product/claude-code",
+                    "image": ""
+                },
+                {
+                    "name": "Codex",
+                    "url": "https://openai.com/codex/",
+                    "image": ""
+                },
+                {
+                    "name": "OpenCode",
+                    "url": "https://opencode.ai/",
+                    "image": ""
+                },
+                {
+                    "name": "SwiftUI",
+                    "url": "https://developer.apple.com/swiftui/",
+                    "image": ""
+                }
+            ],
+            "links": [
+                "https://github.com/theosorus/workflow-runtime",
+                "https://github.com/theosorus/workflow-app"
+            ],
+            "image": "/projects/dynamic-workflow.webp",
+            "categories": [
+                "Personal",
+                "AI",
+                "Software"
+            ]
+        },
+        {
             "id": "batia",
             "date": 2026,
             "type": "Hackathon",
