@@ -1,0 +1,274 @@
+# Théo Castillo
+
+> Théo Castillo is a 20-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, Toulouse), working on brain-computer interfaces, and an engineering student in digital systems at ENSEEIHT. He builds applied AI: deep learning (PyTorch), computer vision, LLMs, AI agents and agent harnesses, plus the web and software around them.
+
+Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: https://tcastillo.me/fr/). Contact: theocastillo@yahoo.com
+
+## Identity
+- Name: Théo Castillo (alternate spelling: Theo Castillo)
+- Age: 20 (as of 2026-12-21)
+- Location: Toulouse, France
+- Current roles: AI/ML Engineer Apprentice at CNES (French Space Agency); Flight Software Engineer at TOLOSAT (student CubeSat); engineering student at ENSEEIHT
+- Handles: GitHub theosorus, Hugging Face Gazeux33, Kaggle gazeux330000, LinkedIn theo-castillo
+
+## Currently
+- CNES: Deep learning applied to brain signal classification
+- TOLOSAT: Flight software for a student CubeSat
+- ENSEEIHT (N7): Computer science & applied mathematics
+- Plan: Obtain my engineering degree from ENSEEIHT and continue working on applied AI, bridging research and production systems.
+
+## Experience
+- **AI/ML Engineer Apprentice, Brain-Computer Interfaces**, CNES (French Space Agency) - Toulouse, France (September 2026 - September 2029)
+  - Development of a prototype for processing and classifying brain signals using ML/DL algorithms on an HPC Linux cluster
+  - Analysis of business needs and identification of relevant AI use cases in the space domain (robotic tool control, cognitive monitoring of operators and astronauts)
+  - State of the art of brain-computer interface technologies applied to the space sector
+  - Skills: Deep Learning, BCI, HPC, Linux
+- **Flight Software Engineer**, TOLOSAT, student CubeSat project - Toulouse, France (October 2026 - present)
+  - Onboard software for a 3U student CubeSat, in C on TAPAS, the team's in-house kernel built on FreeRTOS (ARM Cortex-M)
+  - OS internals: mutexes, interrupt handling, task schedulers and orchestration
+  - Space software constraints: MISRA C rules and static analysis
+  - Skills: C, FreeRTOS, ARM Cortex-M, MISRA C
+- **AI Developer, Work-Study Program**, Genial - Bordeaux, France (September 2025 - June 2026)
+  - Designed and deployed specialized AI agents for B2B clients, from requirements analysis to production
+  - Architected RAG pipelines with context engineering, multi-agent orchestration and MCP servers
+  - Containerization with Docker and CI/CD pipeline setup for robust deployments
+  - Managed iterative client feedback loops and continuous solution adaptation
+- **AI Agent Builder, Freelance**, Genial - Bordeaux, France (June 2025 - July 2025)
+  - Built and maintained specialized AI agents with full autonomy
+  - Set up and managed a sole proprietorship (first entrepreneurial experience)
+- **Machine Learning Research Intern**, Bekki Lab - Ochanomizu University, Japan (April 2025 - June 2025)
+  - Reproduced the GPT-2 architecture in Haskell using the Hasktorch library (functional programming applied to deep learning)
+  - Worked in an NLP/ML research environment at Bekki Lab, Ochanomizu University, Tokyo
+  - Skills: Haskell, Hasktorch, GPT-2, NLP
+
+## Education
+- **Engineering Degree, Digital Systems**, ENSEEIHT (N7) - Toulouse, France (September 2026 - September 2029)
+  - Engineering degree (apprenticeship track) in Digital Systems (SN), in partnership with CNES
+  - AI and machine learning, software engineering, signal & image processing, cloud, networks, cybersecurity
+- **Bachelor of Computer Science**, University of Bordeaux, France (September 2023 - June 2026)
+  - International track at IUT de Gradignan, University of Bordeaux
+  - Coursework in software engineering, databases, web development, system administration, AI and mathematics
+  - Ranked 1st out of 66 students (semester 5)
+
+## Interests
+- Technical: Artificial Intelligence; Machine Learning; Data Science; Deep Learning (PyTorch, neural networks); Model Engineering (Architectures, training); Harness Engineering (Verified agent harnesses); Agentic Programming (AI agents, MCP); ML Systems & efficient inference (GPUs, fine-tuning, quantization, distillation)
+- Outside work: Formula 1, Chess, OpenFront, Traveling, Running, Magic: The Gathering, Skateboarding, Theater, Space news
+
+## Projects (37, newest first)
+### Dynamic Workflow Runtime (2026, Personal Project)
+A runtime that runs Claude Code's dynamic workflows, JavaScript scripts that drive AI agents, on Claude Code, Codex and OpenCode. The script owns the control flow in an isolated node:vm realm, with a write-ahead journal, deterministic resume and per-harness permission planning. Comes with a native macOS app that draws workflows as editable graphs.
+- Stack: TypeScript, Node.js, Claude Code, Codex, OpenCode, SwiftUI
+- Link: https://github.com/theosorus/workflow-runtime
+- Link: https://github.com/theosorus/workflow-app
+
+### BâtIA: IA for Impact Hackathon (2026, Hackathon)
+Action Logement challenge at the IA for Impact Hackathon (La Mêlée, Toulouse), in a team of six. An explainable model (EBM) flags which equipment in a 1,100-home housing stock will fail within 9 months, catching 39 failures where age alone finds 17, inside a Vue + MapLibre app for managers and leadership.
+- Stack: Python, FastAPI, TypeScript, pandas, SQLite, Vue 3, MapLibre, InterpretML (EBM)
+- Link: https://bat-ia.tcastillo.me
+
+### TouchDesigner Factory Harness (2026, Personal Project)
+A two-agent harness that turns a text prompt into a working TouchDesigner project, verified automatically over MCP against real quality gates.
+- Stack: TouchDesigner, Python, MCP, GLSL
+- Link: https://github.com/theosorus/touchdesigner-factory-harness
+
+### Nanodeploy (2026, Personal Project)
+Self-hosted mini-Vercel for a 4 GB home server. Apps sleep at zero RAM and wake in a second, behind one login and one shared Postgres. Ships with a Claude skill that builds and deploys new apps from a prompt.
+- Stack: Docker, TypeScript, Node.js, PostgreSQL, React, Caddy
+- Link: https://github.com/theosorus/nanodeploy
+
+### QuelImpact: French National Assembly AI Hackathon (2026, Hackathon)
+Challenge owner at the French National Assembly's AI Hackathon: AI agents translate legislative amendments into OpenFisca simulations (via MCP), powering a public web app that shows the real impact of an amendment on your household.
+- Stack: React, TypeScript, Tailwind, Python, FastAPI, MCP
+- Link: https://github.com/theosorus/QuelImpact
+- Link: https://github.com/theosorus/QuelImpact
+- Link: https://quelimpact.tcastillo.me
+
+### VeridisQuo : DeepFake detection (2026, Personal Project)
+Model and application of deepfake detection using a hybrid approach combining spatial and frequency analysis.
+- Stack: Python, PyTorch, Yolo, OpenCv, FastAPI
+- Link: https://github.com/VeridisQuo-orga/VeridisQuo
+- Link: https://github.com/VeridisQuo-orga/VeridisQuo
+
+### YOLO vs CNN (2026, School Project)
+Comparison of YOLOv11 and a custom CNN for 3D object detection and localization with an Intel RealSense D435i camera.
+- Stack: Python, Yolo, PyTorch, OpenCv
+
+### MCP Terraform (2026, School Project)
+Deploy an MCP server capable of interacting with a database using Terraform on a virtual machine with the Scaleway provider to interact with LLMs like Mistral.
+- Stack: Terraform, Docker, MCP
+
+### Argus (2025, Personal Project)
+Creation of a Unity simulation in which we simulate a self-guided missile using computer vision with a YOLOv8 model.
+- Stack: Python, Yolo, c#, Unity
+- Link: https://github.com/theosorus/Argus
+- Link: https://github.com/theosorus/Argus
+
+### GPT2 in Haskell (2025, Internship Project)
+GPT2 implementation in Haskell with the Hasktorch library, inspired by Andrej Karpathy's Pytorch implementation.
+- Stack: Haskell, Hasktorch, Docker
+- Link: https://github.com/theosorus/GPT2-Hasktorch
+- Link: https://github.com/theosorus/GPT2-Hasktorch
+
+### MCP Drawing (2025, Personal Project)
+MCP drawing application with TypeScript server and React frontend for real-time canvas visualization through Claude Desktop.
+- Stack: MCP, Python, TypeScript, js, React, Express
+- Link: https://github.com/theosorus/MCP-Drawing
+- Link: https://github.com/theosorus/MCP-Drawing
+
+### Deep Rubiks (2025, Personal Project)
+A modern implementation of the DeepCubeA algorithm for solving Rubik's Cube using neural networks and A* with web visualization.
+- Stack: PyTorch, Python, React, Three.js, FastAPI
+- Link: https://github.com/theosorus/deep-rubiks
+- Link: https://github.com/theosorus/deep-rubiks
+
+### Formula Tracker (2024, Personal Project)
+Training a YOLO model on a custom Formula 1 dataset to detect cars based on their team.
+- Stack: Python, Yolo
+- Link: https://github.com/theosorus/FormulaTracker
+- Link: https://github.com/theosorus/FormulaTracker
+
+### Large Language Model (2024, Personal Project)
+Building a French language model based on transformers, trained on a French dataset using PyTorch in Python.
+- Stack: Python, PyTorch
+- Link: https://github.com/theosorus/French-Language-Model
+- Link: https://github.com/theosorus/French-Language-Model
+
+### Neural Networks Library (2024, Personal Project)
+A python neural network library implemented from scratch with NumPy, including linear layers, loss functions, activation functions, and optimizers.
+- Stack: Python, Numpy
+- Link: https://github.com/theosorus/NeuralNetworkLibrary
+- Link: https://github.com/theosorus/NeuralNetworkLibrary
+
+### Neural Style Transfer (2024, Personal Project)
+Implementation of neural style transfer to apply a style to an image using the VGG-19 model in Python with PyTorch.
+- Stack: Python, PyTorch
+- Link: https://github.com/theosorus/NeuralStyleTransfert
+- Link: https://github.com/theosorus/NeuralStyleTransfert
+
+### Generative Adversial Network (2024, Personal Project)
+Implementation of a WGAN-GP on the CelebA dataset with PyTorch for face generation
+- Stack: Python, PyTorch
+- Link: https://github.com/theosorus/Generative-Adversial-Network
+- Link: https://github.com/theosorus/Generative-Adversial-Network
+
+### Cellular Automata 3D Renderer (2024, Personal Project)
+Library to visualise Cellular Automata easily with OpenGL in Python
+- Stack: Python, OpenGL
+- Link: https://github.com/theosorus/VisualiseCellularAutomata3DLibrary
+- Link: https://github.com/theosorus/VisualiseCellularAutomata3DLibrary
+
+### Music Generation Transformer (2024, Personal Project)
+Transformer-based model for generating classical music, utilizing sparse attention and trained on the BACH dataset.
+- Stack: PyTorch, Python
+- Link: https://github.com/theosorus/MusicGenerationTransformer
+- Link: https://github.com/theosorus/MusicGenerationTransformer
+
+### GymWalker (2024, Personal Project)
+Gymnasium environment where a humanoid learns to walk using reinforcement learning techniques in Python.
+- Stack: Gymnasium, Python, PyTorch
+- Link: https://github.com/theosorus/GymWalker
+- Link: https://github.com/theosorus/GymWalker
+
+### TradeFormer (2024, Personal Project)
+Training a financial forecasting model based on the AutoFormer architecture with PyTorch and Alpaca.py
+- Stack: Python, PyTorch, Alpaca
+- Link: https://github.com/theosorus/TradeFormer
+- Link: https://github.com/theosorus/TradeFormer
+
+### Diffusion Model (2024, Personal Project)
+A PyTorch diffusion model to generate realistic synthetic cat images from gaussian noise
+- Stack: Python, PyTorch
+- Link: https://github.com/theosorus/DiffusionModel
+- Link: https://github.com/theosorus/DiffusionModel
+
+### Votator (2024, School Project)
+Front-end application built with React, Tailwind CSS, and TypeScript. It allows users to vote for tournaments on various themes by interacting with an API.
+- Stack: React, Tailwind, TypeScript
+- Link: https://github.com/theosorus/Votator
+- Link: https://github.com/theosorus/Votator
+
+### Particles Simulation (2024, Personal Project)
+Simulation of a particle system using SFML in C++ with Verlet integration.
+- Stack: C++, SFML
+- Link: https://github.com/theosorus/Particles-Simulation
+- Link: https://github.com/theosorus/Particles-Simulation
+
+### Car Plates Detection (2024, Personal Project)
+Create a pipeline of two finetunned YOLOv8 models to detect and analyze car plates
+- Stack: Python, Yolo, OpenCv
+- Link: https://github.com/theosorus/CarPlateDetection
+- Link: https://github.com/theosorus/CarPlateDetection
+
+### Graph Visualizer (2024, School Project)
+Software for visualizing graphs, calculating a minimum spanning tree, and implementing an edge bundling algorithm in JavaFx.
+- Stack: Java, JavaFX
+
+### MotivAI (2024, Personal Project)
+Tool for creating personalized cover letters using LangChain with an agent capable of conducting internet research.
+- Stack: Langchain, Python
+- Link: https://github.com/theosorus/MotivAI
+- Link: https://github.com/theosorus/MotivAI
+
+### Procedural Generation (2024, Personal Project)
+Procedural Map generation using Perlin Noise with P5.js
+- Stack: js, P5.js
+- Link: https://github.com/theosorus/Procedural-Generation
+- Link: https://github.com/theosorus/Procedural-Generation
+- Link: https://theosorus.github.io/Procedural-Generation/
+
+### Maze Generator and Solver (2024, Personal Project)
+A maze generator and solver using A* in python with pygame
+- Stack: Python, Pygame
+- Link: https://github.com/theosorus/Generating-and-Solving-Mazes
+- Link: https://github.com/theosorus/Generating-and-Solving-Mazes
+
+### MySuperHoroscope (2024, Personal Project)
+Creation of a daily horoscope website with a payment and subscription system using Stripe, built with Django and Python.
+- Stack: Python, Django, AWS
+- Link: https://github.com/theosorus/MySuperHoroscope
+- Link: https://github.com/theosorus/MySuperHoroscope
+
+### Robocup Manager (2024, School Project)
+Full-stack application built with Symfony, Twig, and Tailwind CSS, enabling the management of robot competitions, championships, and tournament brackets.
+- Stack: Symfony, Php, Tailwind, Twig
+
+### VAE (2024, Personal Project)
+Creation and training of a variational autoencoder on the Fashion MNIST dataset to generate synthetic data using Python and PyTorch.
+- Stack: Python, PyTorch
+- Link: https://github.com/theosorus/Variational-Autoencoders
+- Link: https://github.com/theosorus/Variational-Autoencoders
+
+### Labyrinth game (2024, School Project)
+Maze game built with JavaFX, where a character must navigate through a labyrinth filled with enemies.
+- Stack: Java, JavaFX
+
+### Snake AI (2024, Personal Project)
+Creation of the Snake game and an AI that learns to play the game using deep reinforcement learning with PyTorch and Pygame.
+- Stack: Python, Pygame, PyTorch
+- Link: https://github.com/theosorus/Snake-Ai
+- Link: https://github.com/theosorus/Snake-Ai
+
+### Connect4 AI (2024, Personal Project)
+Creation of the game Connect Four and an AI for the game based on the Monte Carlo algorithm using Pygame in Python.
+- Stack: Python, Pygame, Monte Carlo Tree Search
+- Link: https://github.com/theosorus/Connect4_AI
+- Link: https://github.com/theosorus/Connect4_AI
+
+### MiniShell (2024, School Project)
+Creation of an interactive shell in C, directly in the terminal, capable of executing basic commands and running external commands.
+- Stack: C
+
+### Towa AI (2024, School Project)
+Implementation of rules for a board game, followed by the creation of an AI based on the Minimax algorithm for the game in Java.
+- Stack: Java
+- Link: https://github.com/theosorus/IA-Towa
+- Link: https://github.com/theosorus/IA-Towa
+
+## Links
+- Portfolio: https://tcastillo.me/
+- Portfolio (français): https://tcastillo.me/fr/
+- Resume, English (PDF): https://tcastillo.me/cv/resume_tcastillo_en.pdf
+- GitHub: https://github.com/theosorus
+- LinkedIn: https://www.linkedin.com/in/theo-castillo/
+- Hugging Face: https://huggingface.co/Gazeux33
+- Kaggle: https://www.kaggle.com/gazeux330000

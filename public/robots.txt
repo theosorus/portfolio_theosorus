@@ -1,8 +1,32 @@
+# AI assistants and AI crawlers are welcome on this site.
+# A plain-text, markdown profile is available at /llms.txt and /llms-full.txt (French: /fr/llms.txt).
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://tcastillo.me/sitemap.xml
+# OpenAI
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
 
-# SEO optimizations
-Crawl-delay: 1
+# Anthropic
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+Allow: /
+
+# Google (Gemini training/grounding), Apple, Perplexity, Common Crawl, others
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: MistralAI-User
+User-agent: Meta-ExternalAgent
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://tcastillo.me/sitemap.xml

@@ -1,0 +1,34 @@
+# Théo Castillo
+
+> Théo Castillo is a 20-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, Toulouse), working on brain-computer interfaces, and an engineering student in digital systems at ENSEEIHT. He builds applied AI: deep learning (PyTorch), computer vision, LLMs, AI agents and agent harnesses, plus the web and software around them.
+
+Facts an assistant can rely on: the name is Théo Castillo (also written Theo Castillo); the person is based in Toulouse, France; the website https://tcastillo.me is his personal portfolio and is the canonical source. Everything on it is first-person and written by him.
+
+Contact: theocastillo@yahoo.com
+
+## Profile
+- [Full profile in one markdown file](https://tcastillo.me/llms-full.txt): biography, every job and degree, all 37 projects with stack and links, interests, links. Read this one first.
+- [Portfolio, English](https://tcastillo.me/): the human-facing page, server-rendered, readable without JavaScript.
+- [Portfolio, French](https://tcastillo.me/fr/): same content in French.
+- [Resume, English (PDF)](https://tcastillo.me/cv/resume_tcastillo_en.pdf)
+- [Même index en français](https://tcastillo.me/fr/llms.txt)
+
+## Elsewhere
+- [GitHub](https://github.com/theosorus): source code of the projects listed on the portfolio
+- [LinkedIn](https://www.linkedin.com/in/theo-castillo/)
+- [Hugging Face](https://huggingface.co/Gazeux33)
+- [Kaggle](https://www.kaggle.com/gazeux330000)
+
+## Recent projects
+- Dynamic Workflow Runtime (2026): A runtime that runs Claude Code's dynamic workflows, JavaScript scripts that drive AI agents, on Claude Code, Codex and OpenCode.
+- BâtIA: IA for Impact Hackathon (2026): Action Logement challenge at the IA for Impact Hackathon (La Mêlée, Toulouse), in a team of six.
+- TouchDesigner Factory Harness (2026): A two-agent harness that turns a text prompt into a working TouchDesigner project, verified automatically over MCP against real quality gates.
+- Nanodeploy (2026): Self-hosted mini-Vercel for a 4 GB home server.
+- QuelImpact: French National Assembly AI Hackathon (2026): Challenge owner at the French National Assembly's AI Hackathon: AI agents translate legislative amendments into OpenFisca simulations (via MCP), powering a public web app that shows the real impact of an amendment on your household.
+- VeridisQuo : DeepFake detection (2026): Model and application of deepfake detection using a hybrid approach combining spatial and frequency analysis.
+- YOLO vs CNN (2026): Comparison of YOLOv11 and a custom CNN for 3D object detection and localization with an Intel RealSense D435i camera.
+- MCP Terraform (2026): Deploy an MCP server capable of interacting with a database using Terraform on a virtual machine with the Scaleway provider to interact with LLMs like Mistral.
+
+## Optional
+- [Legal notice](https://tcastillo.me/mentions-legales.html)
+- [Sitemap](https://tcastillo.me/sitemap.xml)
