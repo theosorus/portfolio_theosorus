@@ -8,7 +8,7 @@ Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/
 - Nom: Théo Castillo (autre graphie: Theo Castillo)
 - Âge: 20 (au 2026-12-21)
 - Lieu: Toulouse, France
-- Rôles actuels: Apprenti ingénieur IA/ML au CNES ; Software Engineer (logiciel de vol) à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT
+- Rôles actuels: Apprenti ingénieur IA/ML au CNES ; ingénieur logiciel de vol à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT
 - Identifiants: GitHub theosorus, Hugging Face Gazeux33, Kaggle gazeux330000, LinkedIn theo-castillo
 
 ## En ce moment
@@ -23,7 +23,7 @@ Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/
   - Analyse des besoins métiers et identification de cas d'usages pertinents pour l'intégration de l'IA dans le domaine spatial (contrôle d'outils robotisés, monitoring cognitif d'opérateurs et d'astronautes)
   - État de l'art des technologies d'interfaces cerveau-machine appliquées au domaine spatial
   - Compétences: Deep Learning, BCI, HPC, Linux
-- **Software Engineer, logiciel de vol**, TOLOSAT, projet étudiant de CubeSat - Toulouse, France (octobre 2026 - aujourd'hui)
+- **Ingénieur logiciel de vol**, TOLOSAT, projet étudiant de CubeSat - Toulouse, France (octobre 2026 - aujourd'hui)
   - Logiciel de bord d'un CubeSat 3U étudiant, en C sur TAPAS, le noyau maison de l'équipe basé sur FreeRTOS (ARM Cortex-M)
   - Cœur de l'OS : mutex, interruptions, ordonnanceurs et orchestration des tâches
   - Contraintes du logiciel spatial : règles MISRA C et analyse statique

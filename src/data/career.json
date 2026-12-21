@@ -35,7 +35,7 @@
         "end_date": "",
         "title": "Software Engineer, Flight Software",
         "title_en": "Software Engineer, Flight Software",
-        "title_fr": "Software Engineer, logiciel de vol",
+        "title_fr": "Ingénieur logiciel de vol",
         "bullets_en": [
             "Onboard software for a 3U student CubeSat, in C on TAPAS, the team's in-house kernel built on FreeRTOS (ARM Cortex-M)",
             "OS internals: mutexes, interrupt handling, task schedulers and orchestration",

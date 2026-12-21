@@ -115,7 +115,7 @@ const LANGS = {
       roles: 'Rôles actuels', handles: 'Identifiants', plan: 'Objectif', tech: 'Technique', outside: 'Hors travail',
       generated: 'Dernière génération', canonical: 'Source de référence', other: 'Anglais', contact: 'Contact',
       skills: 'Compétences', stack: 'Stack', link: 'Lien', newest: 'du plus récent au plus ancien',
-      rolesVal: "Apprenti ingénieur IA/ML au CNES ; Software Engineer (logiciel de vol) à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT",
+      rolesVal: "Apprenti ingénieur IA/ML au CNES ; ingénieur logiciel de vol à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT",
       locVal: 'Toulouse, France',
     },
   },
