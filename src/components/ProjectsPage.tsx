@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import projectsData from '../data/projects.json';
 import { Project } from '../type';
 import GithubStars from './GithubStars';
 import { SectionHeading } from './ui/Design';
-import { SlidersIcon, TerminalIcon } from './ui/Icons';
+import { ArrowDown, ArrowUp, SlidersIcon, TerminalIcon } from './ui/Icons';
 
 const categories = ['All', 'Personal', 'School', 'Hackathon', 'AI', 'Simulations', 'Web', 'Software'];
 
@@ -13,10 +14,14 @@ const MAX_TAGS = 4;
 const isGithubUrl = (url: string) => url.includes('github.com');
 const isRealLink = (url: string | undefined): url is string => !!url && url !== 'none';
 const pad = (n: number) => String(n).padStart(2, '0');
+/** Projects shown before "show more": three rows of 1, 2 or 3 cards (phones, md, lg). */
+const FOLDED = { sm: 3, md: 6, lg: 9 };
 
 const Projects = () => {
   const [t] = useTranslation('global');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [expanded, setExpanded] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const allProjects = projectsData.projects as Project[];
   // "Hackathon" goes by the project's type, so a new hackathon shows up
@@ -27,6 +32,27 @@ const Projects = () => {
     return allProjects.filter((p) => p.categories.includes(cat));
   };
   const currentProjects = inCategory(selectedCategory);
+  const n = currentProjects.length;
+  // The button only where some cards are folded away at that width.
+  const buttonClass = n <= FOLDED.md ? 'md:hidden' : n <= FOLDED.lg ? 'lg:hidden' : '';
+  const more = (shown: number) => `+${Math.max(0, n - shown)}`;
+
+  // Nothing moves on screen: unfolding adds the cards below the third row
+  // where the button was; folding takes them away and the page follows the
+  // button back up, so it stays under the pointer, with no scroll animation.
+  // The browser's own scroll anchoring is off meanwhile, as it would pick some
+  // other element to follow.
+  const toggle = () => {
+    const button = toggleRef.current;
+    if (!button) return;
+    const root = document.documentElement;
+    const before = button.getBoundingClientRect().top;
+    root.style.overflowAnchor = 'none';
+    flushSync(() => setExpanded(!expanded));
+    const shift = button.getBoundingClientRect().top - before;
+    if (expanded && shift) window.scrollTo({ top: window.scrollY + shift, behavior: 'instant' });
+    requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
+  };
 
   return (
     <section id="projects" className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-24">
@@ -53,7 +79,10 @@ const Projects = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        id="projects-grid"
+        className={`grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3${expanded ? '' : ' projects-grid--folded'}`}
+      >
         {currentProjects.map((project) => {
           const links = project.links ?? [];
           const primaryUrl = isRealLink(links[0]) ? links[0] : undefined;
@@ -152,6 +181,31 @@ const Projects = () => {
           );
         })}
       </div>
+
+      {n > FOLDED.sm && (
+        <div className={`mt-8 flex items-center gap-4 ${buttonClass}`}>
+          <span className="h-px flex-1 bg-white/[0.10]" aria-hidden />
+          <button
+            ref={toggleRef}
+            type="button"
+            className="cta"
+            onClick={toggle}
+            aria-expanded={expanded}
+            aria-controls="projects-grid"
+          >
+            {t(expanded ? 'projects.show_less' : 'projects.show_more')}
+            {!expanded && (
+              <span className="cta__badge">
+                <span className="md:hidden">{more(FOLDED.sm)}</span>
+                <span className="max-md:hidden lg:hidden">{more(FOLDED.md)}</span>
+                <span className="max-lg:hidden">{more(FOLDED.lg)}</span>
+              </span>
+            )}
+            {expanded ? <ArrowUp className="icon-shift icon-shift--up" /> : <ArrowDown className="icon-shift icon-shift--down" />}
+          </button>
+          <span className="h-px flex-1 bg-white/[0.10]" aria-hidden />
+        </div>
+      )}
     </section>
   );
 };

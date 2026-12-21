@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCV } from '../hooks/useCV';
+import { ArrowUpRight } from './ui/Icons';
 
 const LANGUAGES = [
   { code: 'fr', label: 'Français' },
@@ -14,6 +16,7 @@ interface NavBarProps {
 const NavBar = ({ shellOpen, onToggleShell }: NavBarProps) => {
   const [t, i18n] = useTranslation('global');
   const [menuOpen, setMenuOpen] = useState(false);
+  const { view: viewCV } = useCV();
 
   const currentLang = i18n.language?.startsWith('fr') ? 'fr' : 'en';
 
@@ -52,6 +55,12 @@ const NavBar = ({ shellOpen, onToggleShell }: NavBarProps) => {
             {t('navbar.shell')}
           </button>
         </div>
+
+        {/* The CV, at hand from anywhere on the page. */}
+        <button type="button" className="nav-cv" onClick={viewCV}>
+          {t('navbar.cv')}
+          <ArrowUpRight />
+        </button>
 
         {/* FR | EN switch; it only calls i18next. */}
         <div role="radiogroup" aria-label="Language" className="lang-switch">

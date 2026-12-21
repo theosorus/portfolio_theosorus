@@ -77,15 +77,15 @@ const LandPage = () => {
           </p>
 
           <div className="hero-block flex w-full flex-wrap gap-2.5">
-            <a href="#projects" className="cta cta--primary max-sm:flex-1 max-sm:justify-center">
-              {t('landpage.cta_projects')}
-              <ArrowRight className="icon-shift icon-shift--right" />
-            </a>
-            <button type="button" onClick={view} className="cta max-sm:flex-1 max-sm:justify-center">
+            <button type="button" onClick={view} className="cta cta--primary max-sm:flex-1 max-sm:justify-center">
               {t('landpage.cta_cv')}
               <span className="cta__badge">PDF</span>
               <ArrowUpRight />
             </button>
+            <a href="#projects" className="cta max-sm:flex-1 max-sm:justify-center">
+              {t('landpage.cta_projects')}
+              <ArrowRight className="icon-shift icon-shift--right" />
+            </a>
             <a href="#contact" className="cta max-sm:w-full max-sm:justify-center">
               {t('landpage.cta_contact')}
               <ArrowDown className="icon-shift icon-shift--down" />

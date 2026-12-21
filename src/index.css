@@ -1359,6 +1359,37 @@ body {
     }
   }
 
+  /* The CV button of the bar: outlined in the highlight, filled on hover. */
+  .nav-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--hl);
+    border: 1px solid var(--hl);
+    border-radius: 2px;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .nav-cv svg {
+    flex: none;
+    width: 11px;
+    height: 11px;
+  }
+
+  @media (hover: hover) {
+    .nav-cv:hover {
+      background: var(--hl);
+      color: var(--on-hl);
+    }
+  }
+
   .lang-switch {
     display: inline-flex;
     align-items: center;
@@ -1599,9 +1630,30 @@ body {
   }
 }
 
+/* Projects past the third row, until "show more": 1 card per row on phones, 2 from md, 3 from lg.
+   Unlayered, to win over the cards' own display utility. */
+@media (width < 48rem) {
+  .projects-grid--folded > :nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .projects-grid--folded > :nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .projects-grid--folded > :nth-child(n + 10) {
+    display: none;
+  }
+}
+
 /* Touch screens: a pressed control lights up while the finger is on it. */
 @media (hover: none) {
   .cta:active,
+  .nav-cv:active,
   .chip:active,
   a.tag:active,
   .text-link:active,

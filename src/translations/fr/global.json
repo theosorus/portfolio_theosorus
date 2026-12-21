@@ -3,7 +3,8 @@
         "aboutme": "profil",
         "career": "parcours",
         "projects": "projets",
-        "shell": "shell"
+        "shell": "shell",
+        "cv": "CV"
     },
     "career": {
         "title": "Parcours",
@@ -42,7 +43,7 @@
         "bio_production": "production",
         "bio_end": ".",
         "cta_projects": "Voir les projets",
-        "cta_cv": "CV",
+        "cta_cv": "Mon CV",
         "cta_contact": "Me contacter",
         "photo_alt": "Théo Castillo devant une fusée Ariane 5"
     },
@@ -178,6 +179,8 @@
     },
     "projects": {
         "title": "Projets",
+        "show_more": "Voir plus",
+        "show_less": "Voir moins",
         "quelimpact": {
             "title": "QuelImpact : Hackathon IA de l'Assemblée nationale",
             "description": "Porteur du défi au Hackathon IA de l'Assemblée nationale : des agents IA traduisent les amendements en simulations OpenFisca (via MCP), au service d'une application web ouverte à tous pour comprendre l'impact réel d'un amendement sur son foyer."

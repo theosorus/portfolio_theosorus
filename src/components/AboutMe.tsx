@@ -128,7 +128,7 @@ const AboutMe = () => {
               <div className="min-w-0">
                 <p className="mono text-[11px] uppercase text-fg-dim">{t('aboutme.cv.meta')}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <button type="button" className="cta cta--sm cta--quiet" onClick={download}>
+                  <button type="button" className="cta cta--sm cta--primary" onClick={download}>
                     <DownloadIcon />
                     {t('aboutme.download_cv')}
                   </button>

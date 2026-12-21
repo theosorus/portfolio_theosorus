@@ -3,7 +3,8 @@
         "aboutme": "about",
         "career": "experience",
         "projects": "projects",
-        "shell": "shell"
+        "shell": "shell",
+        "cv": "Resume"
     },
     "career": {
         "title": "Career",
@@ -42,7 +43,7 @@
         "bio_production": "production",
         "bio_end": ".",
         "cta_projects": "See projects",
-        "cta_cv": "Resume",
+        "cta_cv": "My resume",
         "cta_contact": "Contact me",
         "photo_alt": "Théo Castillo in front of an Ariane 5 rocket"
     },
@@ -178,6 +179,8 @@
     },
     "projects": {
         "title": "Projects",
+        "show_more": "Show more",
+        "show_less": "Show less",
         "quelimpact": {
             "title": "QuelImpact: French National Assembly AI Hackathon",
             "description": "Challenge owner at the French National Assembly's AI Hackathon: AI agents translate legislative amendments into OpenFisca simulations (via MCP), powering a public web app that shows the real impact of an amendment on your household."
