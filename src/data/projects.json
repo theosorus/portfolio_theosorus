@@ -292,7 +292,7 @@
             "date": 2025,
             "type": "Personal Project",
             "title": "Argus",
-            "description": "Building a French language model based on transformers, trained on a French dataset using PyTorch in Python.",
+            "description": "Creation of a Unity simulation in which we simulate a self-guided missile using computer vision with a YOLOv8 model.",
             "tags": [
                 {
                     "name": "Python",
@@ -331,7 +331,7 @@
             "date": 2025,
             "type": "Internship Project",
             "title": "HaskGPT",
-            "description": "Building a French language model based on transformers, trained on a French dataset using PyTorch in Python.",
+            "description": "GPT2 implementation in Haskell with the Hasktorch library, inspired by Andrej Karpathy's Pytorch implementation.",
             "tags": [
                 {
                     "name": "Haskell",
@@ -364,7 +364,7 @@
             "date": 2024,
             "type": "Personal Project",
             "title": "Formula Tracker",
-            "description": "Entraîner un modèle YOLO sur un dataset personnalisé de Formule 1 afin de détecter les voitures selon leur écurie.",
+            "description": "Training a YOLO model on a custom Formula 1 dataset to detect cars based on their team.",
             "tags": [
                 {
                     "name": "Python",
@@ -471,7 +471,7 @@
             "date": 2025,
             "type": "Personal Project",
             "title": "Deep Rubiks",
-            "description": "A modern implementation of the DeepCubeA algorithm for solving Rubik's Cube using neural networks and A search with Three.js web vizualisation",
+            "description": "A modern implementation of the DeepCubeA algorithm for solving Rubik's Cube using neural networks and A* search, with a Three.js web visualization",
             "tags": [
                 {
                     "name": "PyTorch",
@@ -643,7 +643,7 @@
             "id": "generative_adversial_network",
             "date": 2024,
             "type": "Personal Project",
-            "title": "Generative Adversial Network",
+            "title": "Generative Adversarial Network",
             "description": "Implementation of a WGAN-GP on the CelebA dataset with PyTorch for face generation",
             "tags": [
                 {
@@ -892,7 +892,7 @@
             "date": 2024,
             "type": "Personal Project",
             "title": "Car Plates Detection",
-            "description": "Create a pipeline of two finetunned YOLOv8 models to detect and analyze car plates",
+            "description": "Create a pipeline of two fine-tuned YOLOv8 models to detect and analyze car plates",
             "tags": [
                 {
                     "name": "Python",

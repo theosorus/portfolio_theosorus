@@ -1,6 +1,6 @@
 # Théo Castillo
 
-> Théo Castillo is a 20-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, Toulouse), working on brain-computer interfaces, and an engineering student in digital systems at ENSEEIHT. He builds applied AI: deep learning (PyTorch), computer vision, LLMs, AI agents and agent harnesses, plus the web and software around them.
+> Théo Castillo is a 20-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, Toulouse), working on brain-computer interfaces, and an engineering student in computer science at ENSEEIHT. He builds applied AI: deep learning (PyTorch), computer vision, LLMs, AI agents and agent harnesses, plus the web and software around them.
 
 Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: https://tcastillo.me/fr/). Contact: theocastillo@yahoo.com
 
@@ -8,13 +8,13 @@ Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: htt
 - Name: Théo Castillo (alternate spelling: Theo Castillo)
 - Age: 20 (as of 2026-12-21)
 - Location: Toulouse, France
-- Current roles: AI/ML Engineer Apprentice at CNES (French Space Agency); Flight Software Engineer at TOLOSAT (student CubeSat); engineering student at ENSEEIHT
+- Current roles: AI/ML Engineer Apprentice at CNES (French Space Agency); Software Engineer (flight software) at TOLOSAT (student CubeSat); engineering student at ENSEEIHT
 - Handles: GitHub theosorus, Hugging Face Gazeux33, Kaggle gazeux330000, LinkedIn theo-castillo
 
 ## Currently
 - CNES: Deep learning applied to brain signal classification
 - TOLOSAT: Flight software for a student CubeSat
-- ENSEEIHT (N7): Computer science & applied mathematics
+- ENSEEIHT (N7): Computer Science and Telecommunications
 - Plan: Obtain my engineering degree from ENSEEIHT and continue working on applied AI, bridging research and production systems.
 
 ## Experience
@@ -23,17 +23,17 @@ Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: htt
   - Analysis of business needs and identification of relevant AI use cases in the space domain (robotic tool control, cognitive monitoring of operators and astronauts)
   - State of the art of brain-computer interface technologies applied to the space sector
   - Skills: Deep Learning, BCI, HPC, Linux
-- **Flight Software Engineer**, TOLOSAT, student CubeSat project - Toulouse, France (October 2026 - present)
+- **Software Engineer, Flight Software**, TOLOSAT, student CubeSat project - Toulouse, France (October 2026 - present)
   - Onboard software for a 3U student CubeSat, in C on TAPAS, the team's in-house kernel built on FreeRTOS (ARM Cortex-M)
   - OS internals: mutexes, interrupt handling, task schedulers and orchestration
   - Space software constraints: MISRA C rules and static analysis
   - Skills: C, FreeRTOS, ARM Cortex-M, MISRA C
-- **Apprentice AI Engineer**, Genial - Bordeaux, France (September 2025 - June 2026)
-  - Designed and deployed specialized AI agents for B2B clients, from requirements analysis to production
-  - Architected RAG pipelines with context engineering, multi-agent orchestration and MCP servers
-  - Containerization with Docker and CI/CD pipeline setup for robust deployments
-  - Managed iterative client feedback loops and continuous solution adaptation
-- **AI Agent Builder (Freelance)**, Genial - Bordeaux, France (June 2025 - July 2025)
+- **AI Engineer Apprentice**, Genial - Bordeaux, France (September 2025 - July 2026)
+  - Shipped 30+ generative AI agents and 8 answer engines to production for about 10 B2B clients
+  - Engineered RAG pipelines: scraping and API ingestion, cleaning, vector indexing (Qdrant), relevance tuning
+  - Architected multi-agent orchestration and MCP servers; deployed with Docker, CI/CD and AWS
+  - Worked directly with clients from scoping to post-launch iterations, including ELO (Occitanie Tourism)
+- **AI Agent Developer, Freelance**, Genial - Bordeaux, France (July 2025 - July 2026)
   - Built and maintained specialized AI agents with full autonomy
   - Set up and managed a sole proprietorship (first entrepreneurial experience)
 - **Machine Learning Research Intern**, Bekki Lab - Ochanomizu University, Japan (April 2025 - June 2025)
@@ -42,8 +42,8 @@ Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: htt
   - Skills: Haskell, Hasktorch, GPT-2, NLP
 
 ## Education
-- **Engineering Degree, Digital Systems**, ENSEEIHT (N7) - Toulouse, France (September 2026 - September 2029)
-  - Engineering degree (apprenticeship track) in Digital Systems (SN), in partnership with CNES
+- **Engineering Degree, Computer Science and Telecommunications**, ENSEEIHT (N7) - Toulouse, France (September 2026 - September 2029)
+  - Master's-level engineering degree in Computer Science and Telecommunications, as an apprentice at CNES
   - AI and machine learning, software engineering, signal & image processing, cloud, networks, cybersecurity
 - **Bachelor of Computer Science**, University of Bordeaux, France (September 2023 - June 2026)
   - International track at IUT de Gradignan, University of Bordeaux
@@ -145,7 +145,7 @@ Implementation of neural style transfer to apply a style to an image using the V
 - Link: https://github.com/theosorus/NeuralStyleTransfert
 - Link: https://github.com/theosorus/NeuralStyleTransfert
 
-### Generative Adversial Network (2024, Personal Project)
+### Generative Adversarial Network (2024, Personal Project)
 Implementation of a WGAN-GP on the CelebA dataset with PyTorch for face generation
 - Stack: Python, PyTorch
 - Link: https://github.com/theosorus/Generative-Adversial-Network
@@ -194,7 +194,7 @@ Simulation of a particle system using SFML in C++ with Verlet integration.
 - Link: https://github.com/theosorus/Particles-Simulation
 
 ### Car Plates Detection (2024, Personal Project)
-Create a pipeline of two finetunned YOLOv8 models to detect and analyze car plates
+Create a pipeline of two fine-tuned YOLOv8 models to detect and analyze car plates
 - Stack: Python, Yolo, OpenCv
 - Link: https://github.com/theosorus/CarPlateDetection
 - Link: https://github.com/theosorus/CarPlateDetection

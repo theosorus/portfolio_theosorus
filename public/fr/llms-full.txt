@@ -1,6 +1,6 @@
 # Théo Castillo
 
-> Théo Castillo, 20 ans, est apprenti ingénieur IA/ML au CNES (Centre National d'Études Spatiales, Toulouse), où il travaille sur les interfaces cerveau-machine, et étudiant ingénieur en systèmes numériques à l'ENSEEIHT. Il construit de l'IA appliquée : deep learning (PyTorch), vision par ordinateur, LLM, agents IA et harnais d'agents, ainsi que le web et le logiciel qui les entourent.
+> Théo Castillo, 20 ans, est apprenti ingénieur IA/ML au CNES (Centre National d'Études Spatiales, Toulouse), où il travaille sur les interfaces cerveau-machine, et étudiant ingénieur en sciences du numérique à l'ENSEEIHT. Il construit de l'IA appliquée : deep learning (PyTorch), vision par ordinateur, LLM, agents IA et harnais d'agents, ainsi que le web et le logiciel qui les entourent.
 
 Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/fr/ (Anglais: https://tcastillo.me/). Contact: theocastillo@yahoo.com
 
@@ -8,13 +8,13 @@ Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/
 - Nom: Théo Castillo (autre graphie: Theo Castillo)
 - Âge: 20 (au 2026-12-21)
 - Lieu: Toulouse, France
-- Rôles actuels: Apprenti ingénieur IA/ML au CNES ; ingénieur logiciel de vol à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT
+- Rôles actuels: Apprenti ingénieur IA/ML au CNES ; Software Engineer (logiciel de vol) à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT
 - Identifiants: GitHub theosorus, Hugging Face Gazeux33, Kaggle gazeux330000, LinkedIn theo-castillo
 
 ## En ce moment
 - CNES: Deep learning appliqué à la classification de signaux cérébraux
 - TOLOSAT: Logiciel de vol d'un CubeSat étudiant
-- ENSEEIHT (N7): Informatique & mathématiques appliquées
+- ENSEEIHT (N7): Sciences du Numérique, par apprentissage
 - Objectif: Obtenir mon diplôme d'ingénieur à l'ENSEEIHT et continuer à travailler sur l'IA appliquée, entre recherche et mise en production.
 
 ## Expérience
@@ -23,17 +23,17 @@ Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/
   - Analyse des besoins métiers et identification de cas d'usages pertinents pour l'intégration de l'IA dans le domaine spatial (contrôle d'outils robotisés, monitoring cognitif d'opérateurs et d'astronautes)
   - État de l'art des technologies d'interfaces cerveau-machine appliquées au domaine spatial
   - Compétences: Deep Learning, BCI, HPC, Linux
-- **Ingénieur Logiciel de Vol**, TOLOSAT, projet étudiant de CubeSat - Toulouse, France (octobre 2026 - aujourd'hui)
+- **Software Engineer, logiciel de vol**, TOLOSAT, projet étudiant de CubeSat - Toulouse, France (octobre 2026 - aujourd'hui)
   - Logiciel de bord d'un CubeSat 3U étudiant, en C sur TAPAS, le noyau maison de l'équipe basé sur FreeRTOS (ARM Cortex-M)
   - Cœur de l'OS : mutex, interruptions, ordonnanceurs et orchestration des tâches
   - Contraintes du logiciel spatial : règles MISRA C et analyse statique
   - Compétences: C, FreeRTOS, ARM Cortex-M, MISRA C
-- **Apprenti Ingénieur IA**, Genial - Bordeaux, France (septembre 2025 - juin 2026)
-  - Conception et déploiement d'agents IA spécialisés pour des clients B2B, de l'analyse du besoin à la mise en production
-  - Architecture et gestion de pipelines RAG avec context engineering, orchestration multi-agents et serveurs MCP
-  - Conteneurisation avec Docker, mise en place de chaînes CI/CD pour un déploiement robuste
-  - Gestion itérative des retours clients et adaptation continue des solutions déployées
-- **Concepteur d'agents IA (Freelance)**, Genial - Bordeaux, France (juin 2025 - juillet 2025)
+- **Apprenti ingénieur IA**, Genial - Bordeaux, France (septembre 2025 - juillet 2026)
+  - Plus de 30 agents IA et 8 moteurs de réponse mis en production pour une dizaine de clients B2B
+  - Pipelines RAG : collecte (scraping, API), nettoyage, indexation vectorielle (Qdrant), travail sur la pertinence
+  - Orchestration multi-agents et serveurs MCP ; déploiement avec Docker, CI/CD et AWS
+  - Contact direct avec les clients, du cadrage aux itérations après livraison, dont ELO (Tourisme en Occitanie)
+- **Ingénieur IA, Freelance**, Genial - Bordeaux, France (juillet 2025 - juillet 2026)
   - Création et maintenance d'agents IA spécialisés en autonomie complète
   - Création et gestion d'une auto-entreprise (première expérience entrepreneuriale)
 - **Stagiaire en recherche Machine Learning**, Bekki Lab - Ochanomizu University, Japan (avril 2025 - juin 2025)
@@ -42,8 +42,8 @@ Dernière génération: 2026-12-21. Source de référence: https://tcastillo.me/
   - Compétences: Haskell, Hasktorch, GPT-2, NLP
 
 ## Formation
-- **Diplôme d'ingénieur, Systèmes Numériques**, ENSEEIHT (N7) - Toulouse, France (septembre 2026 - septembre 2029)
-  - Diplôme d'ingénieur par apprentissage, spécialité Systèmes Numériques (SN), en partenariat avec le CNES
+- **Diplôme d'ingénieur, Sciences du Numérique**, ENSEEIHT (N7) - Toulouse, France (septembre 2026 - septembre 2029)
+  - Diplôme d'ingénieur par apprentissage, spécialité Informatique et Télécommunications, en partenariat avec le CNES
   - IA et apprentissage automatique, génie logiciel, traitement du signal et de l'image, cloud, réseaux, cybersécurité
 - **BUT Informatique**, Université de Bordeaux, France (septembre 2023 - juin 2026)
   - Parcours international à l'IUT de Gradignan, Université de Bordeaux

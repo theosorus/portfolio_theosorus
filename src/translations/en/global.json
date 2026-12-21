@@ -97,7 +97,7 @@
         "now": {
             "cnes": "Deep learning applied to brain signal classification",
             "tolosat": "Flight software for a student CubeSat",
-            "n7": "Computer science & applied mathematics"
+            "n7": "Computer Science and Telecommunications"
         },
         "stats": {
             "projects": "projects",
@@ -202,7 +202,7 @@
             "description": "Implementation of neural style transfer to apply a style to an image using the VGG-19 model in Python with PyTorch."
         },
         "generative_adversial_network": {
-            "title": "Generative Adversial Network",
+            "title": "Generative Adversarial Network",
             "description": "Implementation of a WGAN-GP on the CelebA dataset with PyTorch for face generation"
         },
         "cellular_automata_3d_renderer": {
@@ -231,7 +231,7 @@
         },
         "car_plates_detection": {
             "title": "Car Plates Detection",
-            "description": "Create a pipeline of two finetunned YOLOv8 models to detect and analyze car plates"
+            "description": "Create a pipeline of two fine-tuned YOLOv8 models to detect and analyze car plates"
         },
         "connect4_ai": {
             "title": "Connect4 AI",

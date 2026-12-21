@@ -61,7 +61,7 @@ const LANGS = {
     present: 'present',
     summary:
       `Théo Castillo is a ${age}-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, ` +
-      `Toulouse), working on brain-computer interfaces, and an engineering student in digital systems at ` +
+      `Toulouse), working on brain-computer interfaces, and an engineering student in computer science at ` +
       `ENSEEIHT. He builds applied AI: deep learning (PyTorch), computer vision, LLMs, AI agents and agent ` +
       `harnesses, plus the web and software around them.`,
     facts: (full) =>
@@ -81,7 +81,7 @@ const LANGS = {
       roles: 'Current roles', handles: 'Handles', plan: 'Plan', tech: 'Technical', outside: 'Outside work',
       generated: 'Last generated', canonical: 'Canonical source', other: 'French', contact: 'Contact',
       skills: 'Skills', stack: 'Stack', link: 'Link', newest: 'newest first',
-      rolesVal: 'AI/ML Engineer Apprentice at CNES (French Space Agency); Flight Software Engineer at TOLOSAT (student CubeSat); engineering student at ENSEEIHT',
+      rolesVal: 'AI/ML Engineer Apprentice at CNES (French Space Agency); Software Engineer (flight software) at TOLOSAT (student CubeSat); engineering student at ENSEEIHT',
       locVal: 'Toulouse, France',
     },
   },
@@ -95,8 +95,8 @@ const LANGS = {
     present: "aujourd'hui",
     summary:
       `Théo Castillo, ${age} ans, est apprenti ingénieur IA/ML au CNES (Centre National d'Études Spatiales, ` +
-      `Toulouse), où il travaille sur les interfaces cerveau-machine, et étudiant ingénieur en systèmes ` +
-      `numériques à l'ENSEEIHT. Il construit de l'IA appliquée : deep learning (PyTorch), vision par ordinateur, ` +
+      `Toulouse), où il travaille sur les interfaces cerveau-machine, et étudiant ingénieur en sciences du ` +
+      `numérique à l'ENSEEIHT. Il construit de l'IA appliquée : deep learning (PyTorch), vision par ordinateur, ` +
       `LLM, agents IA et harnais d'agents, ainsi que le web et le logiciel qui les entourent.`,
     facts: () =>
       `Repères fiables pour un assistant : le nom est Théo Castillo (aussi écrit Theo Castillo) ; la personne vit à Toulouse, en France ; le site ${SITE} est son portfolio personnel et la source de référence. Tout y est écrit à la première personne par lui.\n\nContact : ${EMAIL}`,
@@ -115,7 +115,7 @@ const LANGS = {
       roles: 'Rôles actuels', handles: 'Identifiants', plan: 'Objectif', tech: 'Technique', outside: 'Hors travail',
       generated: 'Dernière génération', canonical: 'Source de référence', other: 'Anglais', contact: 'Contact',
       skills: 'Compétences', stack: 'Stack', link: 'Lien', newest: 'du plus récent au plus ancien',
-      rolesVal: "Apprenti ingénieur IA/ML au CNES ; ingénieur logiciel de vol à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT",
+      rolesVal: "Apprenti ingénieur IA/ML au CNES ; Software Engineer (logiciel de vol) à TOLOSAT (CubeSat étudiant) ; étudiant ingénieur à l'ENSEEIHT",
       locVal: 'Toulouse, France',
     },
   },
