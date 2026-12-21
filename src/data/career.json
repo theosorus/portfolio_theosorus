@@ -97,9 +97,9 @@
     {
         "start_date": "September 2025",
         "end_date": "June 2026",
-        "title": "AI Developer, Work-Study Program",
-        "title_en": "AI Developer, Work-Study Program",
-        "title_fr": "Développeur IA, Apprentissage",
+        "title": "Apprentice AI Engineer",
+        "title_en": "Apprentice AI Engineer",
+        "title_fr": "Apprenti Ingénieur IA",
         "bullets_en": [
             "Designed and deployed specialized AI agents for B2B clients, from requirements analysis to production",
             "Architected RAG pipelines with context engineering, multi-agent orchestration and MCP servers",
@@ -136,9 +136,9 @@
     {
         "start_date": "June 2025",
         "end_date": "July 2025",
-        "title": "AI Agent Builder, Freelance",
-        "title_en": "AI Agent Builder, Freelance",
-        "title_fr": "Concepteur d'agents IA, Freelance",
+        "title": "AI Agent Builder (Freelance)",
+        "title_en": "AI Agent Builder (Freelance)",
+        "title_fr": "Concepteur d'agents IA (Freelance)",
         "bullets_en": [
             "Built and maintained specialized AI agents with full autonomy",
             "Set up and managed a sole proprietorship (first entrepreneurial experience)"

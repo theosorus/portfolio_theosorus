@@ -217,7 +217,7 @@ const Career = () => {
                 width={44}
                 height={44}
                 loading="lazy"
-                className="h-11 w-11 flex-shrink-0 rounded-[2px] border border-white/[0.16] bg-white object-contain p-1"
+                className="h-11 w-11 flex-shrink-0 rounded-[2px] object-contain"
               />
             )}
           </header>

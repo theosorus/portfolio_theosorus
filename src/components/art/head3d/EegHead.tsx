@@ -21,6 +21,16 @@ const FPS = 30;
 const EPS = 0.025;
 /** The depth buffer is half the size of the canvas: plenty to tell what is hidden, four times fewer pixels. */
 const DEPTH_SCALE = 0.5;
+/**
+ * Edges fade in and out instead of popping: each frame an edge's opacity moves
+ * this share of the way to its target. Rotating the head flips edges between
+ * hidden and visible all the time (the depth test is coarse), and a hard
+ * on/off at 30 fps reads as flicker.
+ */
+const FADE = 0.35;
+/** Opacity steps edges are grouped into, one stroke each. */
+const LEVELS = 8;
+const MAX_ALPHA = 0.85;
 const STRAP_LIFT = 0.022;
 const STRAP_HALF = 0.016;
 const ELECTRODE_R = 0.042;
@@ -177,6 +187,8 @@ const EegHead = ({ active, className = '' }: EegHeadProps) => {
     let Z = new Float32Array(0);
     let front = new Uint8Array(0);
     let light = new Float32Array(0);
+    // Current opacity of every edge, carried over from frame to frame.
+    let edgeAlpha = new Float32Array(0);
     const start = performance.now();
 
     const draw = (now: number) => {
@@ -277,26 +289,44 @@ const EegHead = ({ active, className = '' }: EegHeadProps) => {
         }
       }
 
-      /** True when a projected point is not behind the head. */
+      /**
+       * True when a projected point is not behind the head. The buffer holds
+       * half-resolution samples, so the point is compared with the farthest
+       * of the four around it: a point on a slanted facet is then never taken
+       * for hidden by its own neighbour, which is what made edges blink.
+       */
       const seen = (x: number, y: number, z: number) => {
-        const px = (x * D) | 0;
-        const py = (y * D) | 0;
-        if (px < 0 || py < 0 || px >= dw || py >= dh) return true;
-        return z >= depth[py * dw + px] - EPS;
+        const fx = x * D - 0.5;
+        const fy = y * D - 0.5;
+        const px = Math.floor(fx);
+        const py = Math.floor(fy);
+        if (px < 0 || py < 0 || px + 1 >= dw || py + 1 >= dh) return true;
+        const i = py * dw + px;
+        const near = Math.min(depth[i], depth[i + 1], depth[i + dw], depth[i + dw + 1]);
+        // Empty samples (-Infinity) are background: nothing hides the point there.
+        return near === -Infinity || z >= near - EPS;
       };
 
-      // Edges nothing hides, in four strokes by light.
-      const buckets = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
-      for (let e = 0; e < edges.length; e += 4) {
-        const f1 = edges[e + 2];
-        const f2 = edges[e + 3];
+      // Edges nothing hides, faded in and out, in a few strokes by opacity.
+      const ne = edges.length / 4;
+      const settle = edgeAlpha.length !== ne || reduced;
+      if (edgeAlpha.length !== ne) edgeAlpha = new Float32Array(ne);
+      const buckets = Array.from({ length: LEVELS }, () => new Path2D());
+      for (let e = 0; e < ne; e++) {
+        const f1 = edges[e * 4 + 2];
+        const f2 = edges[e * 4 + 3];
         const l1 = front[f1] ? light[f1] : -1;
         const l2 = f2 >= 0 && front[f2] ? light[f2] : -1;
-        if (l1 < 0 && l2 < 0) continue;
-        const a = edges[e];
-        const b = edges[e + 1];
-        if (!seen((X[a] + X[b]) / 2, (Y[a] + Y[b]) / 2, (Z[a] + Z[b]) / 2)) continue;
-        const bucket = Math.min(3, Math.floor((0.25 + 0.75 * Math.max(l1, l2)) * 4));
+        const a = edges[e * 4];
+        const b = edges[e * 4 + 1];
+        let target = 0;
+        if ((l1 >= 0 || l2 >= 0) && seen((X[a] + X[b]) / 2, (Y[a] + Y[b]) / 2, (Z[a] + Z[b]) / 2)) {
+          target = 0.25 + 0.75 * Math.max(l1, l2);
+        }
+        const alpha = settle ? target : edgeAlpha[e] + (target - edgeAlpha[e]) * FADE;
+        edgeAlpha[e] = alpha;
+        if (alpha < 0.05) continue;
+        const bucket = Math.min(LEVELS - 1, Math.floor(alpha * LEVELS));
         buckets[bucket].moveTo(X[a], Y[a]);
         buckets[bucket].lineTo(X[b], Y[b]);
       }
@@ -304,7 +334,7 @@ const EegHead = ({ active, className = '' }: EegHeadProps) => {
       ctx.lineWidth = Math.max(0.6, 0.75 * k);
       ctx.strokeStyle = ink;
       buckets.forEach((p, i) => {
-        ctx.globalAlpha = [0.28, 0.45, 0.65, 0.85][i];
+        ctx.globalAlpha = ((i + 0.5) / LEVELS) * MAX_ALPHA;
         ctx.stroke(p);
       });
       ctx.globalAlpha = 1;

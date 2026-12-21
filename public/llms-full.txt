@@ -28,12 +28,12 @@ Last generated: 2026-12-21. Canonical source: https://tcastillo.me/ (French: htt
   - OS internals: mutexes, interrupt handling, task schedulers and orchestration
   - Space software constraints: MISRA C rules and static analysis
   - Skills: C, FreeRTOS, ARM Cortex-M, MISRA C
-- **AI Developer, Work-Study Program**, Genial - Bordeaux, France (September 2025 - June 2026)
+- **Apprentice AI Engineer**, Genial - Bordeaux, France (September 2025 - June 2026)
   - Designed and deployed specialized AI agents for B2B clients, from requirements analysis to production
   - Architected RAG pipelines with context engineering, multi-agent orchestration and MCP servers
   - Containerization with Docker and CI/CD pipeline setup for robust deployments
   - Managed iterative client feedback loops and continuous solution adaptation
-- **AI Agent Builder, Freelance**, Genial - Bordeaux, France (June 2025 - July 2025)
+- **AI Agent Builder (Freelance)**, Genial - Bordeaux, France (June 2025 - July 2025)
   - Built and maintained specialized AI agents with full autonomy
   - Set up and managed a sole proprietorship (first entrepreneurial experience)
 - **Machine Learning Research Intern**, Bekki Lab - Ochanomizu University, Japan (April 2025 - June 2025)

@@ -353,7 +353,7 @@
     },
     "legal_notice": {
         "title": "Mentions légales",
-        "back_link": "← Retour au portfolio",
+        "close": "Fermer",
         "editor_heading": "Éditeur du site",
         "editor_body": "Ce site est édité par Théo Castillo, dans le cadre d'un projet personnel et non commercial. Contact : theocastillo@yahoo.com.",
         "editor_note": "Conformément à l'article 6-III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), une personne physique n'agissant pas à titre professionnel peut ne pas rendre son adresse publique, à condition de l'avoir communiquée à son hébergeur, ce qui est le cas ici.",

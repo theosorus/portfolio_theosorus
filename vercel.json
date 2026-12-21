@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/mentions-legales.html",
+      "destination": "/#legal-notice",
+      "permanent": true
+    },
+    {
+      "source": "/fr/mentions-legales.html",
+      "destination": "/fr/#legal-notice",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

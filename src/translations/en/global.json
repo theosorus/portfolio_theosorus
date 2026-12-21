@@ -353,7 +353,7 @@
     },
     "legal_notice": {
         "title": "Legal Notice",
-        "back_link": "← Back to the portfolio",
+        "close": "Close",
         "editor_heading": "Site editor",
         "editor_body": "This site is edited by Théo Castillo, as a personal, non-commercial project. Contact: theocastillo@yahoo.com.",
         "editor_note": "Under Article 6-III of French law n° 2004-575 (LCEN), a private individual not acting in a professional capacity may withhold their address from public disclosure, provided it has been communicated to the hosting provider, which is the case here.",

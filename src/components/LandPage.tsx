@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { useCV } from '../hooks/useCV';
-import { useScramble } from '../hooks/useScramble';
+import { scrollToCenter } from '../lib/scroll';
 import { Crosses, Fig } from './ui/Design';
 import { ArrowDown, ArrowRight, ArrowUpRight } from './ui/Icons';
 
@@ -22,7 +22,6 @@ const LandPage = () => {
   const hasAnimated = useRef(false);
   const { view } = useCV();
   const name = t('landpage.name_full');
-  const live = useScramble(name, 1100);
 
   useEffect(() => {
     if (hasAnimated.current) return;
@@ -49,14 +48,7 @@ const LandPage = () => {
               <span className="square" aria-hidden />
               {t('landpage.hello')}
             </p>
-            <h1 className="hero-title">
-              <span className="sr-only">{name}</span>
-              <span className="scramble" aria-hidden>
-                <span className="scramble__ghost">{name}</span>
-                <span className="scramble__live">{live}</span>
-              </span>
-              <span className="hero-cursor" aria-hidden />
-            </h1>
+            <h1 className="hero-title">{name}</h1>
             <p className="mono flex flex-col gap-x-3 gap-y-1 text-xs text-fg-muted sm:text-sm lg:flex-row lg:flex-wrap lg:items-center lg:text-base">
               <span>{t('landpage.role_part1')}</span>
               <span aria-hidden className="hidden text-fg-dim lg:inline">
@@ -86,7 +78,15 @@ const LandPage = () => {
               {t('landpage.cta_projects')}
               <ArrowRight className="icon-shift icon-shift--right" />
             </a>
-            <a href="#contact" className="cta max-sm:w-full max-sm:justify-center">
+            <a
+              href="#contact"
+              onClick={(e) => {
+                // Land with the links panel in the middle of the screen, not flush under the navbar.
+                e.preventDefault();
+                scrollToCenter('contact');
+              }}
+              className="cta max-sm:w-full max-sm:justify-center"
+            >
               {t('landpage.cta_contact')}
               <ArrowDown className="icon-shift icon-shift--down" />
             </a>

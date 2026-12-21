@@ -1,12 +1,15 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Rule } from './ui/Design';
 import Finale from './Finale';
+import LegalDialog from './LegalDialog';
 import { ArrowUp } from './ui/Icons';
 import { setMuted, useMuted } from '../lib/sound';
 
 /** Registration marks along the footer's top line, every eighth of the width. */
 const GRID = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100];
+
+const LEGAL_HASH = '#legal-notice';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,10 +18,22 @@ const Footer = () => {
   const footerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const legalNoticeHref =
-    typeof window !== 'undefined' && window.location.pathname.startsWith('/fr/')
-      ? '/fr/mentions-legales.html'
-      : '/mentions-legales.html';
+  // The legal notice is a modal; its URL fragment lets the old page's address
+  // (redirected to /#legal-notice) and shared links open it directly.
+  const [legalOpen, setLegalOpen] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === LEGAL_HASH) setLegalOpen(true);
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const setLegal = (open: boolean) => {
+    setLegalOpen(open);
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, '', open ? `${pathname}${search}${LEGAL_HASH}` : `${pathname}${search}`);
+  };
 
   const shuffle = <T,>(array: T[]): T[] => {
     const out = [...array];
@@ -55,9 +70,9 @@ const Footer = () => {
               <span className="logo-mark flex-none" aria-hidden />
               <span>© {currentYear} Théo Castillo</span>
               <span className="text-fg-dim">·</span>
-              <a href={legalNoticeHref} className={link}>
+              <button type="button" onClick={() => setLegal(true)} aria-haspopup="dialog" className={`${link} uppercase`}>
                 {t('footer.legal_notice_link')}
-              </a>
+              </button>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-1">
               <a href="mailto:theocastillo@yahoo.com" className={link}>
@@ -104,6 +119,7 @@ const Footer = () => {
           as tall as the canvas (.finale), half the window. */}
       <div className="h-[50vh]" aria-hidden />
       <Finale footerRef={footerRef} contentRef={contentRef} />
+      <LegalDialog open={legalOpen} onClose={() => legalOpen && setLegal(false)} />
     </footer>
   );
 };

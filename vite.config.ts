@@ -15,9 +15,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: 'index.html',
-          mentionsLegales: 'mentions-legales.html',
           frMain: 'fr/index.html',
-          frMentionsLegales: 'fr/mentions-legales.html',
         },
       },
     },

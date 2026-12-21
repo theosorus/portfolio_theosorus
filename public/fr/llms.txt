@@ -30,5 +30,4 @@ Contact : theocastillo@yahoo.com
 - MCP Terraform (2026): Déployer un serveur MCP capable d'interagir avec une base de données avec Terraform sur une machine virtuelle avec le provider Scaleway pour interagir avec des LLM comme Mistral.
 
 ## Optionnel
-- [Mentions légales](https://tcastillo.me/fr/mentions-legales.html)
 - [Plan du site](https://tcastillo.me/sitemap.xml)

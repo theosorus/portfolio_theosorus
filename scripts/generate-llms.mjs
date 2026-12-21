@@ -58,7 +58,6 @@ const LANGS = {
     otherHome: `${SITE}/fr/`,
     cv: `${SITE}/cv/resume_tcastillo_en.pdf`,
     cvLabel: 'Resume, English (PDF)',
-    legal: `${SITE}/mentions-legales.html`,
     present: 'present',
     summary:
       `Théo Castillo is a ${age}-year-old French AI/ML engineering apprentice at CNES (the French Space Agency, ` +
@@ -77,7 +76,7 @@ const LANGS = {
       siteEnDesc: 'the human-facing page, server-rendered, readable without JavaScript.',
       siteFrDesc: 'same content in French.',
       ghDesc: 'source code of the projects listed on the portfolio',
-      legalLabel: 'Legal notice', sitemap: 'Sitemap',
+      sitemap: 'Sitemap',
       name: 'Name', alt: 'alternate spelling', age: 'Age', asOf: 'as of', location: 'Location',
       roles: 'Current roles', handles: 'Handles', plan: 'Plan', tech: 'Technical', outside: 'Outside work',
       generated: 'Last generated', canonical: 'Canonical source', other: 'French', contact: 'Contact',
@@ -93,7 +92,6 @@ const LANGS = {
     otherHome: `${SITE}/`,
     cv: `${SITE}/cv/cv_tcastillo_fr.pdf`,
     cvLabel: 'CV, français (PDF)',
-    legal: `${SITE}/fr/mentions-legales.html`,
     present: "aujourd'hui",
     summary:
       `Théo Castillo, ${age} ans, est apprenti ingénieur IA/ML au CNES (Centre National d'Études Spatiales, ` +
@@ -112,7 +110,7 @@ const LANGS = {
       siteEnDesc: 'même contenu en anglais.',
       siteFrDesc: 'la page destinée aux visiteurs, rendue côté serveur, lisible sans JavaScript.',
       ghDesc: 'code source des projets présentés sur le portfolio',
-      legalLabel: 'Mentions légales', sitemap: 'Plan du site',
+      sitemap: 'Plan du site',
       name: 'Nom', alt: 'autre graphie', age: 'Âge', asOf: 'au', location: 'Lieu',
       roles: 'Rôles actuels', handles: 'Identifiants', plan: 'Objectif', tech: 'Technique', outside: 'Hors travail',
       generated: 'Dernière génération', canonical: 'Source de référence', other: 'Anglais', contact: 'Contact',
@@ -189,7 +187,6 @@ ${L.facts()}
 ${projects.slice(0, 8).map((p) => `- ${projTitle(p)} (${p.date}): ${firstSentence(projDesc(p))}.`).join('\n')}
 
 ## ${s.optional}
-- [${s.legalLabel}](${L.legal})
 - [${s.sitemap}](${SITE}/sitemap.xml)
 `;
 

@@ -39,6 +39,8 @@ function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTypingTarget(e.target)) return;
+      // Not under a modal (the legal notice).
+      if (document.querySelector('dialog[open]')) return;
       if (e.key.toLowerCase() === "s") {
         e.preventDefault();
         toggleShell();

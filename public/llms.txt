@@ -30,5 +30,4 @@ Contact: theocastillo@yahoo.com
 - MCP Terraform (2026): Deploy an MCP server capable of interacting with a database using Terraform on a virtual machine with the Scaleway provider to interact with LLMs like Mistral.
 
 ## Optional
-- [Legal notice](https://tcastillo.me/mentions-legales.html)
 - [Sitemap](https://tcastillo.me/sitemap.xml)

@@ -5,7 +5,7 @@ import Window from './Window';
 import banner from './banner.txt?raw';
 import { CAREER, EMAIL, EXPERIENCE, PROJECTS, SOCIALS, localized, orgOf, parseLooseDate, primaryUrl } from '../lib/data';
 import { copyText } from '../lib/copy';
-import { scrollToId } from '../lib/scroll';
+import { scrollToCenter, scrollToId } from '../lib/scroll';
 import { openTab } from '../lib/openTab';
 import { useAge } from '../hooks/useAge';
 import { useCV } from '../hooks/useCV';
@@ -67,7 +67,8 @@ const Shell = ({ onClose }: { onClose: () => void }) => {
       case 'cd': {
         const id = SECTIONS[arg.toLowerCase()];
         if (!id) return err(t('shell.cd_ko', { section: arg || '?' }));
-        scrollToId(id);
+        if (id === 'contact') scrollToCenter(id);
+        else scrollToId(id);
         return out(t('shell.cd_ok', { section: id }));
       }
       case 'projects': {

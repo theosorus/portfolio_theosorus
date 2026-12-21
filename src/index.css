@@ -1167,31 +1167,6 @@ body {
     margin-left: -0.04em;
   }
 
-  .scramble {
-    position: relative;
-    display: inline-block;
-  }
-
-  .scramble__ghost {
-    visibility: hidden;
-  }
-
-  .scramble__live {
-    position: absolute;
-    left: 0;
-    top: 0;
-    white-space: nowrap;
-  }
-
-  .hero-cursor {
-    display: inline-block;
-    width: 0.36em;
-    height: 0.075em;
-    margin-left: 0.1em;
-    background: var(--hl);
-    animation: blink 1.05s steps(1) infinite;
-  }
-
   .lede {
     font-size: clamp(19px, calc(0.7vw + 13px), 25px);
     font-weight: 430;
@@ -1488,6 +1463,41 @@ body {
     min-height: 0;
     overflow: auto;
     border: 1px solid var(--fg);
+  }
+
+  /* ----------------------------------------------------------------
+     Legal notice, a modal in the shell window's frame
+     ---------------------------------------------------------------- */
+  .legal-dialog {
+    width: min(720px, calc(100vw - var(--gutter) * 2));
+    max-height: min(720px, calc(100dvh - var(--gutter) * 2));
+    margin: auto;
+    padding: 0 4px 4px;
+    border: 1px solid var(--fg);
+    background: var(--frame);
+    color: var(--fg);
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
+
+  .legal-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .legal-dialog::backdrop {
+    background: rgba(1, 10, 24, 0.72);
+    backdrop-filter: blur(3px);
+  }
+
+  .legal-dialog__body {
+    padding: 22px 20px 26px;
+    overscroll-behavior: contain;
+  }
+
+  @media (min-width: 640px) {
+    .legal-dialog__body {
+      padding: 28px 30px 32px;
+    }
   }
 
   .terminal {
