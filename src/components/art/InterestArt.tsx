@@ -295,52 +295,193 @@ const harness: Scene = (ctx, W, H, t, c) => {
   label(ctx, c, `${passed}/${shown}`, right, yb, 'right', c.ink);
 };
 
-/** Agentic programming: an agent calling tools through MCP, calls going out and back. */
-const agents: Scene = (ctx, W, H, t, c) => {
-  const TOOLS = ['MCP', 'GIT', 'WEB', 'SHELL', 'DOCS', 'SQL'];
-  const cx = W / 2;
-  const cy = H / 2;
-  const rx = W * 0.36;
-  const ry = H * 0.34;
-  const at = (i: number) => {
-    const a = -Math.PI / 2 + (i / TOOLS.length) * TAU + Math.PI / TOOLS.length;
-    return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] as const;
-  };
+const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
+/** Smoothstep on [0, 1], clamped. */
+const smooth = (u: number) => {
+  const v = clamp01(u);
+  return v * v * (3 - 2 * v);
+};
+type Point = readonly [number, number];
 
-  ctx.strokeStyle = c.muted;
-  ctx.globalAlpha = 0.6;
-  ctx.setLineDash([2, 3]);
-  TOOLS.forEach((_, i) => {
-    const [x, y] = at(i);
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(x, y);
-    ctx.stroke();
+const CREWS: { title: string; pr: number; agents: { role: string; calls: string[]; result: string }[] }[] = [
+  {
+    title: 'migrate auth to OAuth',
+    pr: 212,
+    agents: [
+      { role: 'EXPLORE', calls: ['grep', 'read', 'read', 'read'], result: '9 files' },
+      { role: 'CODE', calls: ['read', 'edit', 'edit', 'edit', 'bash'], result: '+212 \u221240' },
+      { role: 'TEST', calls: ['write', 'bash', 'edit', 'bash'], result: '38 pass' },
+      { role: 'DOCS', calls: ['read', 'edit'], result: '+31' },
+    ],
+  },
+  {
+    title: 'audit dependencies',
+    pr: 215,
+    agents: [
+      { role: 'NPM', calls: ['read', 'bash', 'web'], result: '2 CVEs' },
+      { role: 'PIP', calls: ['read', 'bash', 'web', 'web'], result: '1 CVE' },
+      { role: 'DOCKER', calls: ['read', 'bash'], result: 'clean' },
+    ],
+  },
+  {
+    title: 'port the API to v2',
+    pr: 219,
+    agents: [
+      { role: 'USERS', calls: ['read', 'edit', 'edit', 'bash'], result: '+84 \u221261' },
+      { role: 'BILLING', calls: ['read', 'read', 'edit', 'edit', 'bash'], result: '+120 \u221297' },
+      { role: 'HOOKS', calls: ['read', 'edit', 'bash'], result: '+45 \u221230' },
+      { role: 'SDK', calls: ['bash', 'read', 'edit'], result: 'regen' },
+    ],
+  },
+];
+
+const CREW_LEAD = 0.7;
+/** When each subagent of crew k starts, makes its calls, finishes and is merged back. */
+const crewPlan = (k: number) => {
+  const crew = CREWS[k]!;
+  const spawn = crew.agents.map((_, i) => CREW_LEAD + i * 0.25);
+  const calls = crew.agents.map((a, i) => {
+    let s = spawn[i]! + 0.55;
+    return a.calls.map((_, j) => {
+      const span = [s, s + 0.35 + 0.45 * hash(k * 101 + i * 17 + j)] as const;
+      s = span[1] + 0.06;
+      return span;
+    });
   });
-  ctx.setLineDash([]);
-  ctx.globalAlpha = 1;
+  const finish = calls.map((cs) => cs[cs.length - 1]![1]);
+  const merge = Math.max(...finish) + 0.5;
+  return { crew, spawn, calls, finish, merge, end: merge + 2 };
+};
 
-  // A new call every half second, each one out and back in about a second.
-  const EVERY = 0.5;
-  const LENGTH = 1.1;
-  const lit = new Array<number>(TOOLS.length).fill(0);
-  const last = Math.floor(t / EVERY);
-  for (let n = last; n > last - 3 && n >= 0; n--) {
-    const age = (t - n * EVERY) / LENGTH;
-    if (age < 0 || age > 1) continue;
-    const tool = Math.floor(hash(n) * TOOLS.length);
-    const [x, y] = at(tool);
-    const k = age < 0.5 ? age * 2 : 2 - age * 2;
-    ctx.fillStyle = c.accent;
-    ctx.fillRect(cx + (x - cx) * k - 3, cy + (y - cy) * k - 3, 6, 6);
-    lit[tool] = Math.max(lit[tool]!, 1 - Math.abs(age - 0.5) * 3);
+/** Agentic programming: a lead agent splits a task between subagents, each with its own tool calls. */
+const orchestra: Scene = (ctx, W, H, t, c) => {
+  let k = 0;
+  let u = t;
+  while (u >= crewPlan(k % CREWS.length).end) {
+    u -= crewPlan(k % CREWS.length).end;
+    k++;
   }
+  const { crew, spawn, calls, finish, merge, end } = crewPlan(k % CREWS.length);
+  const fade = 1 - smooth((u - (end - 0.45)) / 0.45);
+  const n = crew.agents.length;
 
-  TOOLS.forEach((name, i) => {
-    const [x, y] = at(i);
-    box(ctx, c, x, y, 54, 22, name, Math.max(0, lit[i]!) * 0.45);
+  const left = 14;
+  const right = W - 14;
+  const top = 40;
+  const bottom = H - 28;
+  const LW = 52;
+  const LH = 24;
+  const lead: Point = [left + LW / 2, (top + bottom) / 2];
+  const SW = 60;
+  const SH = 18;
+  const subL = Math.max(left + LW + 44, W * 0.25);
+  const RESULT = 66;
+  const chip0 = subL + SW + 12;
+  const most = Math.max(...crew.agents.map((a) => a.calls.length));
+  const pitch = Math.min(44, (right - RESULT - chip0) / most);
+  const named = pitch >= 34;
+  const CW = named ? pitch - 6 : 8;
+  const CH = named ? 15 : 8;
+  const yOf = (i: number) => top + ((i + 0.5) * (bottom - top)) / n;
+
+  /** Point at s on the curve from the lead to subagent i. */
+  const curve = (i: number, s: number): Point => {
+    const x0 = left + LW;
+    const x3 = subL;
+    const y0 = lead[1];
+    const y3 = yOf(i);
+    const dx = (x3 - x0) * 0.55;
+    const m = 1 - s;
+    return [
+      m * m * m * x0 + 3 * m * m * s * (x0 + dx) + 3 * m * s * s * (x3 - dx) + s * s * s * x3,
+      m * m * m * y0 + 3 * m * m * s * y0 + 3 * m * s * s * y3 + s * s * s * y3,
+    ];
+  };
+  const alpha = (a: number) => (ctx.globalAlpha = a * fade);
+
+  let started = 0;
+  let running = 0;
+  crew.agents.forEach((agent, i) => {
+    if (u < spawn[i]!) return;
+    const y = yOf(i);
+    const grown = smooth((u - spawn[i]!) / 0.35);
+    const back = u >= merge - 0.5 && u >= finish[i]! + 0.5;
+    const finished = u >= finish[i]!;
+    if (!finished) running++;
+
+    // The branch from the lead, drawn out, accent once its result is back.
+    ctx.strokeStyle = back ? c.accent : c.ink;
+    ctx.lineWidth = back ? 1.5 : 1;
+    alpha(back ? 1 : 0.6);
+    ctx.beginPath();
+    for (let q = 0; q <= 24; q++) {
+      const [x, yy] = curve(i, (q / 24) * grown);
+      if (q) ctx.lineTo(x, yy);
+      else ctx.moveTo(x, yy);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    alpha(1);
+    ctx.fillStyle = c.accent;
+    if (grown < 1) {
+      const [x, yy] = curve(i, grown);
+      ctx.fillRect(x - 3, yy - 3, 6, 6);
+    }
+    if (finished && u < finish[i]! + 0.5) {
+      const [x, yy] = curve(i, 1 - smooth((u - finish[i]!) / 0.5));
+      ctx.fillRect(x - 3, yy - 3, 6, 6);
+    }
+    if (grown < 1) return;
+
+    // Its tool calls, one after the other.
+    let x = subL + SW;
+    calls[i]!.forEach(([s, e], j) => {
+      if (u < s) return;
+      started++;
+      const cx = chip0 + j * pitch;
+      const live = u < e;
+      ctx.strokeStyle = c.ink;
+      alpha(finished ? 0.4 : 0.7);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(cx, y);
+      ctx.stroke();
+      x = cx + CW;
+      alpha(finished ? 0.55 : 1);
+      ctx.fillStyle = c.paper;
+      ctx.fillRect(cx, y - CH / 2, CW, CH);
+      if (live) {
+        ctx.fillStyle = c.accent;
+        alpha(0.45 + 0.3 * Math.sin(t * 10));
+        ctx.fillRect(cx, y - CH / 2, CW, CH);
+        alpha(1);
+      }
+      ctx.strokeStyle = live ? c.ink : c.muted;
+      ctx.strokeRect(cx + 0.5, y - CH / 2 + 0.5, CW - 1, CH - 1);
+      if (named) label(ctx, c, agent.calls[j]!, cx + CW / 2, y + 0.5, 'center', live ? c.ink : c.muted);
+    });
+
+    alpha(1);
+    box(ctx, c, subL + SW / 2, y, SW, SH, agent.role, finished ? 0 : 0.2 + 0.12 * Math.sin(t * 5 + i));
+    if (finished) {
+      ctx.globalAlpha = fade * clamp01((u - finish[i]!) / 0.25);
+      label(ctx, c, `\u2713 ${agent.result}`, right, y, 'right', c.accent);
+    }
   });
-  box(ctx, c, cx, cy, 72, 28, 'AGENT', 0.2 + 0.15 * Math.sin(t * 3));
+
+  alpha(1);
+  const flash = u >= merge ? 0.6 * (1 - clamp01((u - merge) / 0.8)) : 0;
+  box(ctx, c, lead[0], lead[1], LW, LH, 'LEAD', 0.15 + 0.08 * Math.sin(t * 3) + flash);
+
+  const typed = Math.floor(clamp01(u / (CREW_LEAD * 0.75)) * crew.title.length);
+  label(ctx, c, `TASK  ${crew.title.slice(0, typed)}`, left, 14, 'left', c.ink);
+  if (u >= merge) label(ctx, c, `\u2713 MERGED  PR #${crew.pr}`, right, 14, 'right', c.accent);
+  else if (u >= spawn[0]!) label(ctx, c, `SUBAGENTS ${running}/${n} RUNNING`, right, 14, 'right');
+  else label(ctx, c, 'PLANNING', right, 14, 'right');
+  label(ctx, c, `TOOL CALLS ${started}`, left, H - 12);
+  const secs = Math.round(Math.min(u, merge) * 9);
+  label(ctx, c, `T+${Math.floor(secs / 60)}m${String(secs % 60).padStart(2, '0')}s`, right, H - 12, 'right');
+  ctx.globalAlpha = 1;
 };
 
 const TOKENS = ['<s>', 'neural', 'nets', 'learn', 'from', 'data', ',', 'neural', 'nets', 'learn'];
@@ -508,7 +649,7 @@ const training: Scene = (ctx, W, H, t, c) => {
 const SCENES: Record<InterestKey, Scene> = {
   ml_systems: quantize,
   harness_engineering: harness,
-  agentic_programming: agents,
+  agentic_programming: orchestra,
   dp: attention,
   model_engineering: training,
 };
